@@ -37,19 +37,19 @@
     <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/>
   </circle>
   <text x="41" y="34" class="hdr">TOP LENGUAJES</text>
-  <text x="356" y="34" text-anchor="end" class="sub">250 repos</text>
+  <text x="356" y="34" text-anchor="end" class="sub">por código</text>
   <line x1="24" y1="48" x2="356" y2="48" stroke="#1f202c" stroke-width="1"/>
 
   <!-- Stacked progress bar -->
   <g transform="translate(24, 62)">
     <rect width="332" height="10" rx="5" fill="#181824"/>
     <g clip-path="url(#pillClip)">
-      <rect x="0.0" y="0" width="143.1" height="10" fill="#facc15"/>
-      <rect x="142.1" y="0" width="98.1" height="10" fill="#fb923c"/>
-      <rect x="239.2" y="0" width="54.6" height="10" fill="#a855f7"/>
-      <rect x="292.9" y="0" width="16.9" height="10" fill="#60a5fa"/>
-      <rect x="308.8" y="0" width="9.7" height="10" fill="#38bdf8"/>
-      <rect x="317.5" y="0" width="15.5" height="10" fill="#64748b"/>
+      <rect x="0.0" y="0" width="116.6" height="10" fill="#facc15"/>
+      <rect x="115.6" y="0" width="77.6" height="10" fill="#fb923c"/>
+      <rect x="192.2" y="0" width="52.3" height="10" fill="#60a5fa"/>
+      <rect x="243.6" y="0" width="48.1" height="10" fill="#f97316"/>
+      <rect x="290.7" y="0" width="22.0" height="10" fill="#a855f7"/>
+      <rect x="311.6" y="0" width="21.4" height="10" fill="#64748b"/>
     </g>
   </g>
 
@@ -57,42 +57,42 @@
     <circle cx="5" cy="7" r="4" fill="#facc15" filter="url(#langGlow)"/>
     <text x="17" y="11" class="lang-name">JavaScript</text>
     <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="49" height="4" rx="2" fill="#facc15" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#facc15">42.8%</text>
+    <rect x="150" y="5" width="40" height="4" rx="2" fill="#facc15" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#facc15">34.8%</text>
   </g>
   <g transform="translate(24, 111)">
     <circle cx="5" cy="7" r="4" fill="#fb923c" filter="url(#langGlow)"/>
     <text x="17" y="11" class="lang-name">HTML</text>
     <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="33" height="4" rx="2" fill="#fb923c" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#fb923c">29.3%</text>
+    <rect x="150" y="5" width="26" height="4" rx="2" fill="#fb923c" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#fb923c">23.1%</text>
   </g>
   <g transform="translate(24, 134)">
-    <circle cx="5" cy="7" r="4" fill="#a855f7" filter="url(#langGlow)"/>
-    <text x="17" y="11" class="lang-name">CSS</text>
-    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="18" height="4" rx="2" fill="#a855f7" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#a855f7">16.2%</text>
-  </g>
-  <g transform="translate(24, 157)">
     <circle cx="5" cy="7" r="4" fill="#60a5fa" filter="url(#langGlow)"/>
     <text x="17" y="11" class="lang-name">Python</text>
     <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="8" height="4" rx="2" fill="#60a5fa" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#60a5fa">4.8%</text>
+    <rect x="150" y="5" width="17" height="4" rx="2" fill="#60a5fa" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#60a5fa">15.5%</text>
+  </g>
+  <g transform="translate(24, 157)">
+    <circle cx="5" cy="7" r="4" fill="#f97316" filter="url(#langGlow)"/>
+    <text x="17" y="11" class="lang-name">Rust</text>
+    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
+    <rect x="150" y="5" width="16" height="4" rx="2" fill="#f97316" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#f97316">14.2%</text>
   </g>
   <g transform="translate(24, 180)">
-    <circle cx="5" cy="7" r="4" fill="#38bdf8" filter="url(#langGlow)"/>
-    <text x="17" y="11" class="lang-name">TypeScript</text>
+    <circle cx="5" cy="7" r="4" fill="#a855f7" filter="url(#langGlow)"/>
+    <text x="17" y="11" class="lang-name">CSS</text>
     <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="8" height="4" rx="2" fill="#38bdf8" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#38bdf8">2.6%</text>
+    <rect x="150" y="5" width="8" height="4" rx="2" fill="#a855f7" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#a855f7">6.3%</text>
   </g>
   <g transform="translate(24, 203)">
     <circle cx="5" cy="7" r="4" fill="#64748b" filter="url(#langGlow)"/>
     <text x="17" y="11" class="lang-name">Otros</text>
     <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
     <rect x="150" y="5" width="8" height="4" rx="2" fill="#64748b" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#64748b">4.4%</text>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#64748b">6.1%</text>
   </g>
 </svg>

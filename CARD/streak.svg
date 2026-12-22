@@ -38,15 +38,15 @@
   <!-- Left: All-time Contributions -->
   <g transform="translate(160, 38)">
     <text x="0" y="0" text-anchor="middle" class="kpi-lbl">CONTRIBUCIONES TOTALES</text>
-    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#38bdf8" filter="url(#glowS)">5,370</text>
+    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#38bdf8" filter="url(#glowS)">5,371</text>
     <text x="0" y="58" text-anchor="middle" class="kpi-sub">Acumulado 2023 – 2026</text>
   </g>
 
   <!-- Center: Current Streak -->
   <g transform="translate(450, 38)">
     <text x="0" y="0" text-anchor="middle" class="kpi-lbl">RACHA ACTUAL</text>
-    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#fb923c" filter="url(#glowS)">1</text>
-    <text x="0" y="58" text-anchor="middle" class="kpi-sub">día consecutivo · hoy</text>
+    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#fb923c" filter="url(#glowS)">2</text>
+    <text x="0" y="58" text-anchor="middle" class="kpi-sub">días consecutivos · hoy</text>
   </g>
 
   <!-- Right: Longest Streak -->
@@ -80,6 +80,6 @@
     <text x="0" y="9" class="yr-lbl">2026</text>
     <rect x="36" y="2" width="116" height="6" rx="3" fill="#181824"/>
     <rect x="36" y="2" width="116" height="6" rx="3" fill="#ec4899" opacity="0.9"/>
-    <text x="196" y="9" text-anchor="end" class="yr-cnt">1,957</text>
+    <text x="196" y="9" text-anchor="end" class="yr-cnt">1,958</text>
   </g>
 </svg>
