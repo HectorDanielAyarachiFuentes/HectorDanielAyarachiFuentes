@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
   push:
     branches: ["main", "master"]
+    paths:
+      - ".github/workflows/metrics.yml"
 
 jobs:
   github-metrics:
@@ -14,25 +16,31 @@ jobs:
     steps:
       - uses: lowlighter/metrics@latest
         with:
-          # Token con permisos 'read:user' y 'repo'
           token: ${{ secrets.GITHUB_TOKEN }}
-          
-          # Configuración básica
           user: HectorDanielAyarachiFuentes
           template: classic
           base: header
-          
+
           # Plugin de Seguidores (Visual)
           plugin_people: yes
           plugin_people_types: followers
           plugin_people_limit: 28
           plugin_people_size: 28
-          
-          # Plugin de Idiomas (Para dar color)
-          plugin_languages: yes
-          plugin_languages_ignored: html, css
-          plugin_languages_details: lines, percentage
-          
-          # Estética y Salida
+
+          # Desactivado aquí porque langs-card.svg cubre los lenguajes reales sin requerir PAT adicional
+          plugin_languages: no
+
+          # Estética oscura coherente con el perfil
+          config_twemoji: yes
           config_timezone: America/Argentina/Buenos_Aires
+          extras_css: |
+            svg {
+              background: #07080d;
+              color: #a1a1aa;
+              border: 1px solid #27272a;
+              border-radius: 14px;
+            }
+            h1, h2, h3 { color: #7aa2f7; }
+            .field svg { fill: #8b5cf6; }
+            .calendar .day { outline: 1px solid rgba(255, 255, 255, 0.06); }
           filename: CARD/followers-map.svg

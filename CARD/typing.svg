@@ -1,46 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="55" viewBox="0 0 600 55">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="54" viewBox="0 0 720 54" role="img" aria-label="Frases dinámicas de perfil">
+  <defs>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <clipPath id="typeClip1">
+      <rect x="52" y="10" width="0" height="34">
+        <animate attributeName="width" values="0;630;630;0;0" keyTimes="0;0.14;0.29;0.33;1" dur="18s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <clipPath id="typeClip2">
+      <rect x="52" y="10" width="0" height="34">
+        <animate attributeName="width" values="0;0;630;630;0;0" keyTimes="0;0.34;0.48;0.62;0.66;1" dur="18s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <clipPath id="typeClip3">
+      <rect x="52" y="10" width="0" height="34">
+        <animate attributeName="width" values="0;0;630;630;0" keyTimes="0;0.67;0.81;0.95;1" dur="18s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
   <style>
-    .phrase {
-      font-family: 'Segoe UI', Ubuntu, monospace, sans-serif;
-      font-size: 18px;
-      font-weight: 500;
-      opacity: 0;
-      animation: cycle 15s infinite;
-    }
-    .p1 { fill: #7aa2f7; animation-delay: 0s;  }
-    .p2 { fill: #bb9af7; animation-delay: 5s;  }
-    .p3 { fill: #9ece6a; animation-delay: 10s; }
-    @keyframes cycle {
-      0%            { opacity: 0; }
-      5%            { opacity: 1; }
-      30%           { opacity: 1; }
-      35%           { opacity: 0; }
-      100%          { opacity: 0; }
-    }
-    .cursor {
-      fill: #7aa2f7;
-      animation: blink 1s step-end infinite;
-    }
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
+    .prompt { font-family: 'Fira Code', ui-monospace, monospace; font-size: 15px; font-weight: 700; fill: #38bdf8; }
+    .phrase { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; font-weight: 500; }
+    .p1 { fill: #7aa2f7; }
+    .p2 { fill: #bb9af7; }
+    .p3 { fill: #34d399; }
+    .cur { fill: #ec4899; animation: blink 0.9s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0.15; } }
   </style>
 
-  <!-- Background: transparent -->
-  <rect width="600" height="55" fill="none"/>
+  <rect x="2" y="2" width="716" height="50" rx="12" fill="#07080d" stroke="url(#borderGrad)" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="22" y="32" class="prompt">$&gt;</text>
 
-  <!-- Phrase 1 -->
-  <text class="phrase p1" x="300" y="36" text-anchor="middle">
-    🚀 Construyendo el futuro digital, línea a línea...
-  </text>
+  <g clip-path="url(#typeClip1)">
+    <text x="54" y="32" class="phrase p1">Construyendo agentes de IA, MCPs y herramientas dev...</text>
+  </g>
+  <g clip-path="url(#typeClip2)">
+    <text x="54" y="32" class="phrase p2">Diseñando software limpio, extensiones y experiencias web</text>
+  </g>
+  <g clip-path="url(#typeClip3)">
+    <text x="54" y="32" class="phrase p3">Neuquén, Patagonia, Argentina · Siempre aprendiendo (2026)</text>
+  </g>
 
-  <!-- Phrase 2 -->
-  <text class="phrase p2" x="300" y="36" text-anchor="middle">
-    💡 Apasionado por la IA, el diseño y la innovación
-  </text>
-
-  <!-- Phrase 3 -->
-  <text class="phrase p3" x="300" y="36" text-anchor="middle">
-    🌱 Siempre aprendiendo · Siempre creciendo · 2026
-  </text>
+  <rect x="692" y="18" width="8" height="18" rx="2" class="cur"/>
 </svg>

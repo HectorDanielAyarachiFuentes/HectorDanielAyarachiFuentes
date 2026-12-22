@@ -1,191 +1,236 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="Tech Stack">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Tech Stack y Arsenal de IA">
   <defs>
-    <!-- Ultra-fine minimalist grid -->
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
-    </pattern>
-    
-    <!-- Premium glow filter -->
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
-
-    <linearGradient id="headerLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#050505"/>
+    <linearGradient id="bgStack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="100%" stop-color="#0c0d16"/>
     </linearGradient>
+    <pattern id="gridStack" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="headerLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
 
   <style>
-    .title { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 26px; font-weight: 800; fill: #ffffff; letter-spacing: -1px; }
-    .section-title { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 13px; font-weight: 600; fill: #a1a1aa; letter-spacing: 2px; text-transform: uppercase; }
-    .badge-text { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; font-size: 13px; font-weight: 500; fill: #e4e4e7; }
-    .level-bar-bg { fill: #27272a; rx: 1; }
-    .level-bar-fill { rx: 1; }
-    
-    /* Animation for the progress bars */
-    @keyframes loadBar {
-      from { stroke-dashoffset: 100; }
-      to { stroke-dashoffset: 0; }
-    }
+    .title { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 23px; font-weight: 800; fill: #ffffff; letter-spacing: -0.6px; }
+    .tag { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; fill: #71717a; }
+    .cat { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; font-weight: 700; fill: #a1a1aa; letter-spacing: 1.6px; text-transform: uppercase; }
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 600; fill: #e4e4e7; }
+    .pct { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; fill: #71717a; }
   </style>
 
-  <!-- Deep space black background -->
-  <rect width="900" height="440" fill="#050505"/>
-  <rect width="900" height="440" fill="url(#grid)"/>
-
-  <!-- Main Title -->
-  <text x="50" y="60" class="title">Tech Stack &amp; Arsenal</text>
-  <rect x="50" y="80" width="300" height="2" fill="url(#headerLine)"/>
-  <rect x="350" y="80" width="500" height="1" fill="#27272a"/>
-
-  <!-- ================= FRONTEND & DISEÑO ================= -->
-  <g transform="translate(50, 115)">
-    <text x="0" y="15" class="section-title">Frontend &amp; Diseño</text>
-    
-    <!-- JavaScript -->
-    <g transform="translate(0, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#facc15" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">JavaScript</text>
-      <!-- Skill Level Bar -->
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="58" height="2" class="level-bar-fill" fill="#facc15"/>
-    </g>
-
-    <!-- React -->
-    <g transform="translate(135, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#61dafb" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">React</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="52" height="2" class="level-bar-fill" fill="#61dafb"/>
-    </g>
-
-    <!-- Vue.js -->
-    <g transform="translate(270, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#42b883" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">Vue.js</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="40" height="2" class="level-bar-fill" fill="#42b883"/>
-    </g>
-
-    <!-- HTML5 -->
-    <g transform="translate(405, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#f97316" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">HTML5</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="62" height="2" class="level-bar-fill" fill="#f97316"/>
-    </g>
-
-    <!-- CSS3 -->
-    <g transform="translate(540, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#3b82f6" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">CSS3</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="60" height="2" class="level-bar-fill" fill="#3b82f6"/>
-    </g>
-
-    <!-- Bootstrap -->
-    <g transform="translate(675, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#a855f7" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">Bootstrap</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="50" height="2" class="level-bar-fill" fill="#a855f7"/>
-    </g>
-  </g>
-
-  <!-- ================= BACKEND & DATOS ================= -->
-  <g transform="translate(50, 220)">
-    <text x="0" y="15" class="section-title">Backend &amp; Datos</text>
-    
-    <!-- Python -->
-    <g transform="translate(0, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#eab308" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">Python</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="55" height="2" class="level-bar-fill" fill="#eab308"/>
-    </g>
-
-    <!-- Java -->
-    <g transform="translate(135, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#ea580c" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">Java</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="40" height="2" class="level-bar-fill" fill="#ea580c"/>
-    </g>
-
-    <!-- Node.js -->
-    <g transform="translate(270, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#22c55e" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">Node.js</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="52" height="2" class="level-bar-fill" fill="#22c55e"/>
-    </g>
-
-    <!-- MySQL -->
-    <g transform="translate(405, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#0ea5e9" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">MySQL</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="45" height="2" class="level-bar-fill" fill="#0ea5e9"/>
-    </g>
-  </g>
-
-  <!-- ================= HERRAMIENTAS & DEVOPS ================= -->
-  <g transform="translate(50, 325)">
-    <text x="0" y="15" class="section-title">Herramientas &amp; DevOps</text>
-    
-    <!-- Git -->
-    <g transform="translate(0, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#ef4444" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">Git</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="58" height="2" class="level-bar-fill" fill="#ef4444"/>
-    </g>
-
-    <!-- GitHub -->
-    <g transform="translate(135, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#ffffff" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">GitHub</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="62" height="2" class="level-bar-fill" fill="#ffffff"/>
-    </g>
-
-    <!-- VS Code -->
-    <g transform="translate(270, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#3b82f6" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">VS Code</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="62" height="2" class="level-bar-fill" fill="#3b82f6"/>
-    </g>
-
-    <!-- Linux -->
-    <g transform="translate(405, 35)">
-      <rect width="120" height="42" rx="6" fill="#09090b" stroke="#27272a" stroke-width="1"/>
-      <circle cx="20" cy="21" r="4.5" fill="#facc15" filter="url(#glow)"/>
-      <text x="35" y="25" class="badge-text">Linux</text>
-      <rect x="35" y="32" width="65" height="2" class="level-bar-bg"/>
-      <rect x="35" y="32" width="45" height="2" class="level-bar-fill" fill="#facc15"/>
-    </g>
-  </g>
-
-  <!-- Pulsing ambient glow in the background to match banner -->
-  <circle cx="800" cy="220" r="150" fill="#8b5cf6" opacity="0.05" filter="url(#glow)">
-    <animate attributeName="r" values="130;170;130" dur="8s" repeatCount="indefinite"/>
+  <!-- Canvas -->
+  <rect width="900" height="470" rx="16" fill="url(#bgStack)"/>
+  <rect width="900" height="470" rx="16" fill="url(#gridStack)"/>
+  <circle cx="800" cy="240" r="180" fill="#8b5cf6" opacity="0.06" filter="url(#glow)">
+    <animate attributeName="r" values="160;205;160" dur="8s" repeatCount="indefinite"/>
   </circle>
+  <rect x="0.5" y="0.5" width="899" height="469" rx="16" fill="none" stroke="#27272a" stroke-width="1"/>
+  <rect x="28" y="0" width="844" height="2.4" rx="1.2" fill="url(#headerLine)"/>
 
+  <!-- Title Bar -->
+  <text x="42" y="48" class="title">Tech Stack &amp; AI Arsenal</text>
+  <text x="858" y="46" text-anchor="end" class="tag">STACK ACTUALIZADO · 2026</text>
+  <rect x="42" y="64" width="260" height="2" fill="url(#headerLine)"/>
+  <rect x="302" y="64.5" width="556" height="1" fill="#1f202c"/>
+
+  <!-- ================= 1. IA, AGENTES & AUTOMATIZACIÓN ================= -->
+  <g transform="translate(42, 92)">
+    <circle cx="5" cy="10" r="3.5" fill="#a855f7" filter="url(#glow)"/>
+    <text x="16" y="14" class="cat">IA, Agentes &amp; Automatización</text>
+
+    <g transform="translate(0, 28)">
+      <!-- 1. LLMs & Prompts -->
+      <g transform="translate(0, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#8b5cf6" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">LLMs</text>
+        <text x="116" y="23" text-anchor="end" class="pct">92%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="96" height="4" rx="2" fill="#8b5cf6"/>
+      </g>
+      <!-- 2. MCP Protocol -->
+      <g transform="translate(138, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#38bdf8" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">MCP</text>
+        <text x="116" y="23" text-anchor="end" class="pct">88%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="91" height="4" rx="2" fill="#38bdf8"/>
+      </g>
+      <!-- 3. RAG Systems -->
+      <g transform="translate(276, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#ec4899" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">RAG</text>
+        <text x="116" y="23" text-anchor="end" class="pct">82%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="85" height="4" rx="2" fill="#ec4899"/>
+      </g>
+      <!-- 4. AI Agents -->
+      <g transform="translate(414, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#a855f7" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">AI Agents</text>
+        <text x="116" y="23" text-anchor="end" class="pct">90%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="94" height="4" rx="2" fill="#a855f7"/>
+      </g>
+      <!-- 5. Python -->
+      <g transform="translate(552, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#60a5fa" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">Python</text>
+        <text x="116" y="23" text-anchor="end" class="pct">86%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="89" height="4" rx="2" fill="#60a5fa"/>
+      </g>
+      <!-- 6. Voice / TTS -->
+      <g transform="translate(690, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#22d3ee" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">Speech/TTS</text>
+        <text x="116" y="23" text-anchor="end" class="pct">84%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="87" height="4" rx="2" fill="#22d3ee"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 2. FRONTEND, WEB & EXTENSIONES ================= -->
+  <g transform="translate(42, 206)">
+    <circle cx="5" cy="10" r="3.5" fill="#38bdf8" filter="url(#glow)"/>
+    <text x="16" y="14" class="cat">Frontend, Web &amp; Extensiones</text>
+
+    <g transform="translate(0, 28)">
+      <!-- 1. JavaScript -->
+      <g transform="translate(0, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#facc15" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">JavaScript</text>
+        <text x="116" y="23" text-anchor="end" class="pct">94%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="98" height="4" rx="2" fill="#facc15"/>
+      </g>
+      <!-- 2. TypeScript -->
+      <g transform="translate(138, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#38bdf8" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">TypeScript</text>
+        <text x="116" y="23" text-anchor="end" class="pct">84%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="87" height="4" rx="2" fill="#38bdf8"/>
+      </g>
+      <!-- 3. HTML5 -->
+      <g transform="translate(276, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#fb923c" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">HTML5</text>
+        <text x="116" y="23" text-anchor="end" class="pct">95%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="99" height="4" rx="2" fill="#fb923c"/>
+      </g>
+      <!-- 4. CSS3 / SCSS -->
+      <g transform="translate(414, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#a855f7" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">CSS / SCSS</text>
+        <text x="116" y="23" text-anchor="end" class="pct">92%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="96" height="4" rx="2" fill="#a855f7"/>
+      </g>
+      <!-- 5. React / Vue -->
+      <g transform="translate(552, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#4ade80" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">React / Vue</text>
+        <text x="116" y="23" text-anchor="end" class="pct">82%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="85" height="4" rx="2" fill="#4ade80"/>
+      </g>
+      <!-- 6. Add-ons -->
+      <g transform="translate(690, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#f472b6" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">Add-ons</text>
+        <text x="116" y="23" text-anchor="end" class="pct">90%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="94" height="4" rx="2" fill="#f472b6"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 3. BACKEND, SISTEMAS & DEVOPS ================= -->
+  <g transform="translate(42, 320)">
+    <circle cx="5" cy="10" r="3.5" fill="#34d399" filter="url(#glow)"/>
+    <text x="16" y="14" class="cat">Backend, Sistemas &amp; DevOps</text>
+
+    <g transform="translate(0, 28)">
+      <!-- 1. Node.js -->
+      <g transform="translate(0, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#22c55e" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">Node.js</text>
+        <text x="116" y="23" text-anchor="end" class="pct">86%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="89" height="4" rx="2" fill="#22c55e"/>
+      </g>
+      <!-- 2. Rust -->
+      <g transform="translate(138, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#f97316" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">Rust</text>
+        <text x="116" y="23" text-anchor="end" class="pct">68%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="71" height="4" rx="2" fill="#f97316"/>
+      </g>
+      <!-- 3. MySQL -->
+      <g transform="translate(276, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#0ea5e9" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">MySQL</text>
+        <text x="116" y="23" text-anchor="end" class="pct">78%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="81" height="4" rx="2" fill="#0ea5e9"/>
+      </g>
+      <!-- 4. Git & GitHub -->
+      <g transform="translate(414, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#ef4444" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">Git / GitHub</text>
+        <text x="116" y="23" text-anchor="end" class="pct">94%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="98" height="4" rx="2" fill="#ef4444"/>
+      </g>
+      <!-- 5. Actions CI/CD -->
+      <g transform="translate(552, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#38bdf8" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">Actions</text>
+        <text x="116" y="23" text-anchor="end" class="pct">85%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="88" height="4" rx="2" fill="#38bdf8"/>
+      </g>
+      <!-- 6. Linux & IDE -->
+      <g transform="translate(690, 0)">
+        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
+        <circle cx="16" cy="20" r="4" fill="#fbbf24" filter="url(#glow)"/>
+        <text x="27" y="24" class="lbl">Linux / IDE</text>
+        <text x="116" y="23" text-anchor="end" class="pct">88%</text>
+        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
+        <rect x="12" y="37" width="91" height="4" rx="2" fill="#fbbf24"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Subtle bottom bar -->
+  <text x="42" y="446" class="tag">EXTENSIONES EN FIREFOX ADD-ONS · INTEGRACIONES MCP · APPS EN PRODUCCIÓN</text>
+  <text x="858" y="446" text-anchor="end" class="tag">+ C++ · TYPST · SVG</text>
 </svg>

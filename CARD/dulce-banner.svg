@@ -1,114 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="195" viewBox="0 0 900 195" role="img" aria-label="Dulce Reina - Jefa de QA">
   <defs>
-    <!-- Vibrant Purple-Pink Gradient Background (matching the photo!) -->
-    <linearGradient id="bgG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3b0a45"/> <!-- Deep royal purple -->
-      <stop offset="50%" stop-color="#5c156d"/> <!-- Vibrant violet -->
-      <stop offset="100%" stop-color="#801559"/> <!-- Magenta/Pink -->
+    <linearGradient id="bgDulce" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#190724"/>
+      <stop offset="50%" stop-color="#3c0e52"/>
+      <stop offset="100%" stop-color="#69124d"/>
     </linearGradient>
-
-    <!-- Golden Crown Title Gradient -->
-    <linearGradient id="titleG" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffd700"/>
-      <stop offset="50%" stop-color="#ffb142"/>
-      <stop offset="100%" stop-color="#ffd700"/>
+    <linearGradient id="titleGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
     </linearGradient>
-
-    <!-- Glowing Filters -->
-    <filter id="glowGold">
+    <linearGradient id="borderPink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="blob1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blob2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-
-    <filter id="glowWhite">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.65"/>
     </filter>
-
-    <filter id="darkShadow">
-      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.9"/>
-    </filter>
-
-    <filter id="softShadow">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.5"/>
-    </filter>
-
-    <filter id="bigBlur"><feGaussianBlur stdDeviation="30"/></filter>
   </defs>
 
-  <!-- Background Base -->
-  <rect width="900" height="190" fill="url(#bgG)"/>
-
-  <!-- Colorful ambient light blobs -->
-  <ellipse cx="200" cy="95" rx="180" ry="100" fill="#ff1493" opacity="0.3" filter="url(#bigBlur)">
-    <animate attributeName="opacity" values="0.2;0.4;0.2" dur="6s" repeatCount="indefinite"/>
+  <rect width="900" height="195" rx="16" fill="url(#bgDulce)"/>
+  <ellipse cx="210" cy="98" rx="220" ry="120" fill="url(#blob1)">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="5s" repeatCount="indefinite"/>
   </ellipse>
-  <ellipse cx="700" cy="95" rx="200" ry="110" fill="#ff69b4" opacity="0.3" filter="url(#bigBlur)">
-    <animate attributeName="opacity" values="0.2;0.5;0.2" dur="8s" repeatCount="indefinite"/>
+  <ellipse cx="700" cy="98" rx="230" ry="120" fill="url(#blob2)">
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="6.5s" repeatCount="indefinite"/>
   </ellipse>
+  <rect x="0.5" y="0.5" width="899" height="194" rx="16" fill="none" stroke="url(#borderPink)" stroke-opacity="0.5" stroke-width="1.2"/>
 
-  <!-- Animated Floating Hearts (Red and White like the photo) -->
+  <!-- Floating Vector Hearts -->
   <g filter="url(#softShadow)">
-    <!-- Red Hearts -->
-    <text x="50" y="150" font-size="28" fill="#ff003c"><animate attributeName="y" values="150;130;150" dur="4s" repeatCount="indefinite"/>❤</text>
-    <text x="150" y="50" font-size="24" fill="#ff003c"><animate attributeName="y" values="50;35;50" dur="5s" repeatCount="indefinite"/>❤</text>
-    <text x="250" y="170" font-size="32" fill="#ff003c"><animate attributeName="y" values="170;150;170" dur="4.5s" repeatCount="indefinite"/>❤</text>
-    <text x="700" y="60" font-size="26" fill="#ff003c"><animate attributeName="y" values="60;45;60" dur="3.5s" repeatCount="indefinite"/>❤</text>
-    <text x="820" y="140" font-size="30" fill="#ff003c"><animate attributeName="y" values="140;120;140" dur="4.2s" repeatCount="indefinite"/>❤</text>
-    <text x="60" y="70" font-size="18" fill="#ff003c"><animate attributeName="y" values="70;55;70" dur="3.8s" repeatCount="indefinite"/>❤</text>
-    <text x="850" y="50" font-size="22" fill="#ff003c"><animate attributeName="y" values="50;35;50" dur="5.5s" repeatCount="indefinite"/>❤</text>
-    
-    <!-- White Hearts -->
-    <text x="100" y="110" font-size="20" fill="#ffffff"><animate attributeName="y" values="110;95;110" dur="4.8s" repeatCount="indefinite"/>❤</text>
-    <text x="200" y="140" font-size="18" fill="#ffffff"><animate attributeName="y" values="140;125;140" dur="3.6s" repeatCount="indefinite"/>❤</text>
-    <text x="320" y="60" font-size="24" fill="#ffffff"><animate attributeName="y" values="60;45;60" dur="4.1s" repeatCount="indefinite"/>❤</text>
-    <text x="650" y="150" font-size="20" fill="#ffffff"><animate attributeName="y" values="150;135;150" dur="5.2s" repeatCount="indefinite"/>❤</text>
-    <text x="760" y="80" font-size="28" fill="#ffffff"><animate attributeName="y" values="80;60;80" dur="4.4s" repeatCount="indefinite"/>❤</text>
-    <text x="880" y="110" font-size="16" fill="#ffffff"><animate attributeName="y" values="110;95;110" dur="3.9s" repeatCount="indefinite"/>❤</text>
+    <path d="M 0,10 C 0,4 5,0 10,3 C 12,4 13,6 13,6 C 13,6 14,4 16,3 C 21,0 26,4 26,10 C 26,17 13,25 13,25 C 13,25 0,17 0,10 Z" fill="#fb7185" opacity="0.85" transform="translate(135,34) scale(0.8)">
+      <animateTransform attributeName="transform" type="translate" values="135,34; 135,24; 135,34" dur="4.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 0,10 C 0,4 5,0 10,3 C 12,4 13,6 13,6 C 13,6 14,4 16,3 C 21,0 26,4 26,10 C 26,17 13,25 13,25 C 13,25 0,17 0,10 Z" fill="#ffffff" opacity="0.7" transform="translate(210,138) scale(0.65)">
+      <animateTransform attributeName="transform" type="translate" values="210,138; 210,128; 210,138" dur="5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 0,10 C 0,4 5,0 10,3 C 12,4 13,6 13,6 C 13,6 14,4 16,3 C 21,0 26,4 26,10 C 26,17 13,25 13,25 C 13,25 0,17 0,10 Z" fill="#fb7185" opacity="0.85" transform="translate(740,38) scale(0.85)">
+      <animateTransform attributeName="transform" type="translate" values="740,38; 740,26; 740,38" dur="3.8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 0,10 C 0,4 5,0 10,3 C 12,4 13,6 13,6 C 13,6 14,4 16,3 C 21,0 26,4 26,10 C 26,17 13,25 13,25 C 13,25 0,17 0,10 Z" fill="#ffffff" opacity="0.75" transform="translate(680,140) scale(0.6)">
+      <animateTransform attributeName="transform" type="translate" values="680,140; 680,130; 680,140" dur="4.6s" repeatCount="indefinite"/>
+    </path>
   </g>
 
-  <!-- ✨ Twinkling Sparkles -->
-  <g fill="#ffffff" filter="url(#glowWhite)">
-    <circle cx="120" cy="40" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite"/></circle>
-    <circle cx="280" cy="110" r="1.5"><animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/></circle>
-    <circle cx="620" cy="50" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.5s" repeatCount="indefinite"/></circle>
-    <circle cx="780" cy="160" r="1.5"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.8s" repeatCount="indefinite"/></circle>
+  <!-- Sparkles -->
+  <g fill="#fde047">
+    <circle cx="115" cy="145" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="275" cy="48" r="1.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="625" cy="44" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="790" cy="148" r="1.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.9s" repeatCount="indefinite"/></circle>
   </g>
 
-  <!-- 🐾 Golden Paw Prints -->
-  <g transform="translate(60, 80)" opacity="0.8" filter="url(#softShadow)">
-    <ellipse cx="0" cy="18" rx="14" ry="11" fill="#ffd700"/>
-    <circle cx="-11" cy="6" r="5.5" fill="#ffd700"/>
-    <circle cx="-3" cy="2" r="5.5" fill="#ffd700"/>
-    <circle cx="6" cy="2" r="5.5" fill="#ffd700"/>
-    <circle cx="13" cy="7" r="5.5" fill="#ffd700"/>
+  <!-- Golden Paw Prints -->
+  <g transform="translate(68, 92)" filter="url(#softShadow)">
+    <ellipse cx="0" cy="16" rx="14" ry="11" fill="url(#titleGold)"/>
+    <circle cx="-11" cy="4" r="5" fill="url(#titleGold)"/>
+    <circle cx="-3" cy="0" r="5" fill="url(#titleGold)"/>
+    <circle cx="6" cy="0" r="5" fill="url(#titleGold)"/>
+    <circle cx="13" cy="5" r="5" fill="url(#titleGold)"/>
   </g>
-  
-  <g transform="translate(810, 80)" opacity="0.8" filter="url(#softShadow)">
-    <ellipse cx="0" cy="18" rx="14" ry="11" fill="#ffd700"/>
-    <circle cx="-11" cy="6" r="5.5" fill="#ffd700"/>
-    <circle cx="-3" cy="2" r="5.5" fill="#ffd700"/>
-    <circle cx="6" cy="2" r="5.5" fill="#ffd700"/>
-    <circle cx="13" cy="7" r="5.5" fill="#ffd700"/>
+  <g transform="translate(832, 92)" filter="url(#softShadow)">
+    <ellipse cx="0" cy="16" rx="14" ry="11" fill="url(#titleGold)"/>
+    <circle cx="-11" cy="4" r="5" fill="url(#titleGold)"/>
+    <circle cx="-3" cy="0" r="5" fill="url(#titleGold)"/>
+    <circle cx="6" cy="0" r="5" fill="url(#titleGold)"/>
+    <circle cx="13" cy="5" r="5" fill="url(#titleGold)"/>
   </g>
 
-  <!-- ═══════ CENTRAL TEXT ═══════ -->
-  <!-- Deep shadow behind main title for contrast -->
-  <text x="450" y="96" text-anchor="middle" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="48" font-weight="900" fill="#000000" opacity="0.8" filter="url(#darkShadow)">🐾 DULCE REINA 🐾</text>
+  <!-- Golden Crown above Title -->
+  <path d="M 432,44 L 436,27 L 444,35 L 450,23 L 456,35 L 464,27 L 468,44 Z" fill="url(#titleGold)" filter="url(#glowGold)"/>
+  <circle cx="436" cy="25" r="2" fill="#ffffff"/>
+  <circle cx="450" cy="21" r="2.4" fill="#ffffff"/>
+  <circle cx="464" cy="25" r="2" fill="#ffffff"/>
 
-  <!-- Main Title -->
-  <text x="450" y="96" text-anchor="middle" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="48" font-weight="900" fill="url(#titleG)" filter="url(#glowGold)">🐾 DULCE REINA 🐾</text>
+  <!-- Main Typography -->
+  <text x="450" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="900" fill="#000000" opacity="0.55" transform="translate(0, 3)">DULCE REINA</text>
+  <text x="450" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="900" fill="url(#titleGold)" filter="url(#glowGold)" letter-spacing="2">DULCE REINA</text>
 
-  <!-- Spanish Subtitles -->
-  <text x="450" y="135" text-anchor="middle" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="15" font-weight="800" fill="#ffdd44" letter-spacing="6" filter="url(#darkShadow)">LA VERDADERA JEFA DEL CÓDIGO</text>
-
-  <text x="450" y="165" text-anchor="middle" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="14" font-weight="700" fill="#ffffff" font-style="italic" filter="url(#darkShadow)">
-    "Experta en mimos, lengüetazos y encontrar bugs en producción" 💖
+  <text x="450" y="132" text-anchor="middle" font-family="'Fira Code', ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#fde047" letter-spacing="5">LA VERDADERA JEFA DEL CÓDIGO</text>
+  <text x="450" y="164" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#f8fafc" font-style="italic" filter="url(#softShadow)">
+    "Experta en mimos, lengüetazos y detectar bugs antes que producción"
   </text>
 </svg>

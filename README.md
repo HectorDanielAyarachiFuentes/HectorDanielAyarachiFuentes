@@ -3,12 +3,12 @@
 <!-- HEADER SECTION -->
 <img src="CARD/banner.svg" width="100%" alt="Banner de Hector Daniel Ayarachi Fuentes"/>
 <br/><br/>
-<img src="CARD/typing.svg" width="600" alt="Typing animation"/>
+<img src="CARD/typing.svg" width="720" alt="Terminal dinámica"/>
 <br/><br/>
 
-<a href="https://github.com/HectorDanielAyarachiFuentes"><kbd>&nbsp;  GitHub &nbsp;</kbd></a>&nbsp;&nbsp;
-<a href="https://codepen.io/HectorDanielAyarachiFuentes"><kbd>&nbsp; ✒️ CodePen &nbsp;</kbd></a>&nbsp;&nbsp;
-<a href="mailto:mp4o@hotmail.com"><kbd>&nbsp; 📧 Contacto &nbsp;</kbd></a>
+<a href="https://github.com/HectorDanielAyarachiFuentes?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositorios-09090b?style=for-the-badge&logo=github&logoColor=38bdf8" alt="GitHub Repositorios"/></a>&nbsp;
+<a href="https://codepen.io/HectorDanielAyarachiFuentes"><img src="https://img.shields.io/badge/CodePen-Proyectos-09090b?style=for-the-badge&logo=codepen&logoColor=a855f7" alt="CodePen"/></a>&nbsp;
+<a href="mailto:mp4o@hotmail.com"><img src="https://img.shields.io/badge/Email-mp4o%40hotmail.com-09090b?style=for-the-badge&logo=maildotru&logoColor=ec4899" alt="Contacto por Email"/></a>
 
 <br/><br/>
 
@@ -27,8 +27,8 @@
 const Developer = {
   role: "Software Developer",
   mission: "El código es poesía escrita en lógica — y cada función bien diseñada es un verso perfecto.",
-  focus: ["Agentes IA", "Herramientas de desarrollo", "Arquitecturas Web"],
-  learning: ["LLMs", "RAG", "Sistemas de Agentes", "Deployment Escalable"],
+  focus: ["Agentes IA", "Protocolo MCP", "Herramientas de Desarrollo", "Arquitecturas Web"],
+  learning: ["LLMs", "RAG", "Sistemas Multi-Agente", "Rust & Deployment Escalable"],
   funFact: "Mi mejor revisora de código tiene cuatro patas 🐾",
   execute: () => {
     return "Construyendo con IA, diseñando para personas.";
@@ -38,30 +38,54 @@ const Developer = {
 
 <div align="center">
   <br/>
-  <img src="CARD/tech-stack.svg" width="100%" alt="Arsenal Tecnológico"/>
+  <img src="CARD/tech-stack.svg" width="100%" alt="Tech Stack & AI Arsenal"/>
 </div>
 
 ---
 
 ### 📂 `~/projects/showcase`
 
-<details>
-  <summary><b>▸ 🚀 Proyecto Antigravity (Terminal IDE)</b></summary>
+<details open>
+  <summary><b>▸ 🤖 NotebookLM Antigravity MCP Suite (AI &amp; Agents)</b></summary>
   <br/>
   <blockquote>
-    Editor de código inteligente personalizado con soporte de IA, TTS con resaltado de texto en tiempo real y un diseño previsualizador moderno.<br/><br/>
-    <b>Stack:</b> <code>JavaScript</code> · <code>VS Code Extension</code> · <code>Node.js</code><br/><br/>
-    <a href="https://github.com/HectorDanielAyarachiFuentes"><kbd>Ver Repositorio</kbd></a>
+    Integración completa entre Google NotebookLM y Antigravity IDE mediante el protocolo MCP (Model Context Protocol), con soporte para Deep Research automatizado, consulta de cuadernos y generación de entregables.<br/><br/>
+    <b>Stack:</b> <code>Python</code> · <code>TypeScript</code> · <code>MCP Protocol</code> · <code>AI Agents</code><br/><br/>
+    <a href="https://github.com/HectorDanielAyarachiFuentes/Notebook-LM-Antigravity"><img src="https://img.shields.io/badge/Repo_Python-09090b?style=flat-square&logo=github&logoColor=60a5fa" alt="Repo Python"/></a>&nbsp;
+    <a href="https://github.com/HectorDanielAyarachiFuentes/notebooklm-research-mcp"><img src="https://img.shields.io/badge/Suite_TypeScript-09090b?style=flat-square&logo=typescript&logoColor=38bdf8" alt="Suite TypeScript"/></a>
   </blockquote>
 </details>
 
 <details>
-  <summary><b>▸ 💡 Web Dashboard (Frontend Interactive)</b></summary>
+  <summary><b>▸ 📄 Asistente AI-PDF (RAG &amp; Documentos Inteligentes)</b></summary>
   <br/>
   <blockquote>
-    Dashboard interactivo con widgets dinámicos, modo oscuro, notas sticky, reloj y pantallas personalizadas de bienvenida.<br/><br/>
-    <b>Stack:</b> <code>HTML</code> · <code>CSS</code> · <code>JavaScript</code> · <code>SVG</code><br/><br/>
-    <a href="https://codepen.io/HectorDanielAyarachiFuentes"><kbd>Ver CodePen</kbd></a>
+    Aplicación web inteligente para conversar con documentos PDF, resumir contenido técnico y extraer respuestas contextuales en tiempo real.<br/><br/>
+    <b>Stack:</b> <code>JavaScript</code> · <code>AI / LLM</code> · <code>Web App</code><br/><br/>
+    <a href="https://github.com/HectorDanielAyarachiFuentes/AI-PDF"><img src="https://img.shields.io/badge/Ver_Repositorio-09090b?style=flat-square&logo=github&logoColor=a855f7" alt="Ver Repositorio AI-PDF"/></a>&nbsp;
+    <a href="https://ai-pdf-ds3u.onrender.com/"><img src="https://img.shields.io/badge/Demo_en_Vivo-09090b?style=flat-square&logo=vercel&logoColor=34d399" alt="Demo AI-PDF"/></a>
+  </blockquote>
+</details>
+
+<details>
+  <summary><b>▸ 💡 Tu Dashboard de Productividad (Sticky Notes v2)</b></summary>
+  <br/>
+  <blockquote>
+    Centro de comando interactivo con notas sticky, modo oscuro, widgets dinámicos y organización visual para sesiones de desarrollo.<br/><br/>
+    <b>Stack:</b> <code>HTML5</code> · <code>CSS3</code> · <code>JavaScript</code> · <code>SVG</code><br/><br/>
+    <a href="https://github.com/HectorDanielAyarachiFuentes/Sticky-Notes-v2"><img src="https://img.shields.io/badge/Ver_Repositorio-09090b?style=flat-square&logo=github&logoColor=facc15" alt="Ver Repositorio Sticky Notes"/></a>&nbsp;
+    <a href="https://hectordanielayarachifuentes.github.io/Sticky-Notes-v2/"><img src="https://img.shields.io/badge/Demo_en_Vivo-09090b?style=flat-square&logo=githubpages&logoColor=38bdf8" alt="Demo Sticky Notes"/></a>
+  </blockquote>
+</details>
+
+<details>
+  <summary><b>▸ 🧩 Extensiones de Navegador &amp; Asistente de Voz (TTS)</b></summary>
+  <br/>
+  <blockquote>
+    Complementos publicados para Firefox y Chrome, incluyendo un asistente inteligente de dictado y lectura en voz alta (TTS) y un gestor avanzado de descargas.<br/><br/>
+    <b>Stack:</b> <code>JavaScript</code> · <code>WebExtensions</code> · <code>Web Speech API</code><br/><br/>
+    <a href="https://github.com/HectorDanielAyarachiFuentes/Asistente-de-Voz-Inteligente-Dictado-y-Lector-Chrome-Addon"><img src="https://img.shields.io/badge/Asistente_de_Voz-09090b?style=flat-square&logo=googlechrome&logoColor=ec4899" alt="Asistente de Voz"/></a>&nbsp;
+    <a href="https://addons.mozilla.org/es-ES/firefox/addon/gestor-de-descargas/"><img src="https://img.shields.io/badge/Firefox_Add--on-09090b?style=flat-square&logo=firefoxbrowser&logoColor=fb923c" alt="Firefox Add-on"/></a>
   </blockquote>
 </details>
 
@@ -72,13 +96,13 @@ const Developer = {
 ### 📈 `system_metrics.sh`
 
 <br/>
-<b>▸ 📊 Dashboard de Rendimiento (CPU/Commits)</b>
+<b>▸ 📊 Dashboard de Rendimiento (Actualización Automática Diaria)</b>
 <br/><br/>
 <div align="center">
-    <img src="CARD/stats-card.svg" alt="Estadísticas" height="195"/>
-    <img src="CARD/langs-card.svg" alt="Top Lenguajes" height="195"/>
+    <img src="CARD/stats-card.svg" alt="Estadísticas de GitHub" height="215"/>
+    <img src="CARD/langs-card.svg" alt="Top Lenguajes" height="215"/>
     <br/><br/>
-    <img src="CARD/streak.svg" alt="Streak" width="100%"/>
+    <img src="CARD/streak.svg" alt="Streak y Actividad Histórica" width="100%"/>
     <br/><br/>
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HectorDanielAyarachiFuentes/HectorDanielAyarachiFuentes/output/github-contribution-grid-snake-dark.svg">
@@ -90,50 +114,30 @@ const Developer = {
 </div>
 
 <br/>
-<b>▸ 🌍 Análisis de Comunidad (Redes & Seguidores)</b>
+<b>▸ 🌍 Análisis de Comunidad (Visitantes &amp; Seguidores)</b>
 <br/><br/>
 <div align="center">
     <a href="https://info.flagcounter.com/hRps">
-      <img src="https://s11.flagcounter.com/map/hRps/size_l/txt_000000/border_CCCCCC/pageviews_0/viewers_0/flags_0/" alt="Flag Counter" border="0">
+      <img src="https://s11.flagcounter.com/map/hRps/size_l/txt_3F3F46/border_27272A/pageviews_0/viewers_0/flags_0/" alt="Mapa de Visitantes Globales"/>
     </a>
-    <br/><br/>
-    <img src="CARD/followers-map.svg" alt="Comunidad y Stack" width="100%"/>
-    <p><i>Ubicación geográfica de la comunidad de desarrolladores.</i></p>
-  </div>
+    <p><i>Mapa geográfico de visitantes globales.</i></p>
+    <br/>
+    <img src="CARD/followers-map.svg" alt="Comunidad y Seguidores en GitHub" width="520"/>
+    <p><i>Resumen de comunidad y seguidores recientes en GitHub.</i></p>
+</div>
 
 <br/>
 
 ---
 
-
 ### 🐾 `QA_Department/Dulce_Reina`
-
 
 <div align="center">
   <img src="CARD/dulce-banner.svg" width="100%" alt="Dulce Reina Banner"/>
   <br/><br/>
-  <p>La mejor inspectora de calidad de código de toda la Patagonia.</p>
+  <p><i>La mejor inspectora de calidad de código de toda la Patagonia.</i></p>
+  <img src="CARD/dulce-gallery.svg" width="100%" alt="Galería de Dulce Reina"/>
 </div>
-
-<table align="center" style="border: none;">
-  <tr>
-    <td align="center" width="33%">
-      <img src="https://raw.githubusercontent.com/HectorDanielAyarachiFuentes/HectorDanielAyarachiFuentes/main/assets/images/Dulce%203.jpg" width="180" style="border-radius: 50%; box-shadow: 0 0 15px #f7768e; border: 3px solid #f7768e;"/>
-      <br/><br/>
-      <img src="https://img.shields.io/badge/👑_Reina_de_la_Casa-ff1493?style=for-the-badge" alt="Reina de la Casa"/>
-    </td>
-    <td align="center" width="33%">
-      <img src="https://raw.githubusercontent.com/HectorDanielAyarachiFuentes/HectorDanielAyarachiFuentes/main/assets/images/Dulce%202.jpg" width="180" style="border-radius: 50%; box-shadow: 0 0 15px #bb9af7; border: 3px solid #bb9af7;"/>
-      <br/><br/>
-      <img src="https://img.shields.io/badge/🐾_Experta_en_Mimos-8a2be2?style=for-the-badge" alt="Experta en Mimos"/>
-    </td>
-    <td align="center" width="33%">
-      <img src="https://raw.githubusercontent.com/HectorDanielAyarachiFuentes/HectorDanielAyarachiFuentes/main/assets/images/Dulce%201.jpg" width="180" style="border-radius: 50%; box-shadow: 0 0 15px #7aa2f7; border: 3px solid #7aa2f7;"/>
-      <br/><br/>
-      <img src="https://img.shields.io/badge/💖_Mi_Hermosa_Bebé-ff69b4?style=for-the-badge" alt="Mi Hermosa Bebé"/>
-    </td>
-  </tr>
-</table>
 
 <br/>
 
@@ -147,13 +151,13 @@ Si tienes un proyecto interesante o simplemente quieres conectar, la terminal si
 
 <br/>
 
-<a href="https://github.com/HectorDanielAyarachiFuentes"><kbd>&nbsp;  Seguir en GitHub &nbsp;</kbd></a>&nbsp;&nbsp;
-<a href="https://codepen.io/HectorDanielAyarachiFuentes"><kbd>&nbsp; ✒️ Seguir en CodePen &nbsp;</kbd></a>&nbsp;&nbsp;
-<a href="mailto:mp4o@hotmail.com"><kbd>&nbsp; 📧 Enviar Mail &nbsp;</kbd></a>
+<a href="https://github.com/HectorDanielAyarachiFuentes"><img src="https://img.shields.io/badge/Seguir_en_GitHub-09090b?style=for-the-badge&logo=github&logoColor=38bdf8" alt="Seguir en GitHub"/></a>&nbsp;
+<a href="https://codepen.io/HectorDanielAyarachiFuentes"><img src="https://img.shields.io/badge/Seguir_en_CodePen-09090b?style=for-the-badge&logo=codepen&logoColor=a855f7" alt="Seguir en CodePen"/></a>&nbsp;
+<a href="mailto:mp4o@hotmail.com"><img src="https://img.shields.io/badge/Enviar_Mail-09090b?style=for-the-badge&logo=maildotru&logoColor=ec4899" alt="Enviar Mail"/></a>
 
-<br/><br/><br/>
+<br/><br/>
 
-![Visits](https://komarev.com/ghpvc/?username=HectorDanielAyarachiFuentes&label=Traffic_Logs&color=7b61ff&style=for-the-badge)
+![Visits](https://komarev.com/ghpvc/?username=HectorDanielAyarachiFuentes&label=Traffic_Logs&color=8b5cf6&style=for-the-badge)
 
 <br/>
 

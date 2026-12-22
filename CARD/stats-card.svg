@@ -1,89 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="210" viewBox="0 0 500 210">
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" role="img" aria-label="Estadísticas de GitHub de HectorDanielAyarachiFuentes">
   <defs>
-    <linearGradient id="bgG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1a1b26"/>
-      <stop offset="100%" stop-color="#16213e"/>
+    <linearGradient id="bgObsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="100%" stop-color="#0c0e17"/>
     </linearGradient>
-    <linearGradient id="headerG" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7aa2f7"/>
-      <stop offset="100%" stop-color="#bb9af7"/>
+    <linearGradient id="neonTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
     </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <pattern id="microGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
+    </pattern>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <!-- Bar gradients -->
-    <linearGradient id="barBlue" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7aa2f7"/>
-      <stop offset="100%" stop-color="#7dcfff"/>
-    </linearGradient>
-    <linearGradient id="barPurple" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#bb9af7"/>
-      <stop offset="100%" stop-color="#f7768e"/>
-    </linearGradient>
-    <linearGradient id="barGreen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#9ece6a"/>
-      <stop offset="100%" stop-color="#7dcfff"/>
-    </linearGradient>
-    <linearGradient id="barOrange" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff9e64"/>
-      <stop offset="100%" stop-color="#e0af68"/>
-    </linearGradient>
-    <linearGradient id="barRed" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f7768e"/>
-      <stop offset="100%" stop-color="#bb9af7"/>
-    </linearGradient>
+    <linearGradient id="barG0" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#818cf8"/></linearGradient>
+    <linearGradient id="barG1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+    <linearGradient id="barG2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+    <linearGradient id="barG3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient>
   </defs>
+  <style>
+    .hdr { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #f4f4f5; letter-spacing: 0.8px; }
+    .sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; fill: #71717a; }
+    .label { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 500; fill: #a1a1aa; }
+    .value { font-family: 'Fira Code', ui-monospace, monospace; font-size: 12.5px; font-weight: 700; fill: #f4f4f5; }
+    .rank-lbl { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; fill: #a1a1aa; letter-spacing: 1.8px; }
+    .rank-val { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 28px; font-weight: 800; fill: #ffffff; }
+    .rank-sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; fill: #8b5cf6; }
+  </style>
 
-  <!-- Card background -->
-  <rect width="500" height="210" rx="10" fill="url(#bgG)" stroke="#2a2b3d" stroke-width="1"/>
-  <!-- Left accent border -->
-  <rect x="0" y="0" width="4" height="210" rx="2" fill="url(#headerG)"/>
+  <rect width="500" height="240" rx="14" fill="url(#bgObsidian)"/>
+  <rect width="500" height="240" rx="14" fill="url(#microGrid)"/>
+  <rect x="0.5" y="0.5" width="499" height="239" rx="14" fill="none" stroke="#27272a" stroke-width="1"/>
+  <rect x="24" y="0" width="452" height="2.2" rx="1.1" fill="url(#neonTop)"/>
+
+  <!-- Ambient radial glow -->
+  <circle cx="410" cy="135" r="78" fill="#8b5cf6" opacity="0.08" filter="url(#neonGlow)"/>
 
   <!-- Header -->
-  <text x="22" y="35" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="16" font-weight="600" fill="url(#headerG)" filter="url(#glow)">⚡ Hector's GitHub Stats</text>
+  <circle cx="29" cy="30" r="4" fill="#34d399">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="41" y="34" class="hdr">TELEMETRÍA GITHUB</text>
+  <text x="476" y="34" text-anchor="end" class="sub">311 públicos · 5 forks</text>
+  <line x1="24" y1="48" x2="476" y2="48" stroke="#1f202c" stroke-width="1"/>
 
-  <!-- Divider -->
-  <line x1="22" y1="45" x2="478" y2="45" stroke="#2a2b3d" stroke-width="1"/>
-
-  <!-- Row helper: stat label, value, and bar -->
-  <!-- Stars ⭐ -->
-  <g transform="translate(22, 60)">
-    <text x="0" y="12" font-family="'Segoe UI', sans-serif" font-size="13" fill="#a9b1d6">⭐ Stars Ganadas</text>
-    <text x="310" y="12" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#c0caf5">47</text>
-    <rect x="0" y="17" width="460" height="5" rx="2.5" fill="#2a2b3d"/>
-    <rect x="0" y="17" width="180" height="5" rx="2.5" fill="url(#barBlue)"/>
+  <g transform="translate(24, 66)">
+    <g transform="translate(0, 1)"><path d="M6 1.2l1.45 2.95 3.25.47-2.35 2.29.55 3.24L6 8.62l-2.9 1.53.55-3.24L1.3 4.62l3.25-.47z" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linejoin="round"/></g>
+    <text x="19" y="10" class="label">Stars Totales</text>
+    <text x="286" y="10" text-anchor="end" class="value">155</text>
+    <rect x="0" y="17" width="286" height="5" rx="2.5" fill="#181824"/>
+    <rect x="0" y="17" width="221" height="5" rx="2.5" fill="url(#barG0)">
+      <animate attributeName="width" from="0" to="221" dur="0.9s" fill="freeze"/>
+    </rect>
+  </g>
+  <g transform="translate(24, 107)">
+    <g transform="translate(0, 1)"><path d="M6.4 1.2c.2 1.8-.9 2.7-1.6 3.6-.8 1-1.3 1.9-1.3 3.1A2.7 2.7 0 0 0 6.2 10.6a2.7 2.7 0 0 0 2.7-2.7c0-1.6-.9-2.8-1.5-3.6-.4-.6-.8-1.5-1-3.1z" fill="none" stroke="#ec4899" stroke-width="1.2" stroke-linejoin="round"/></g>
+    <text x="19" y="10" class="label">Contribuciones (2026)</text>
+    <text x="286" y="10" text-anchor="end" class="value">1,957</text>
+    <rect x="0" y="17" width="286" height="5" rx="2.5" fill="#181824"/>
+    <rect x="0" y="17" width="254" height="5" rx="2.5" fill="url(#barG1)">
+      <animate attributeName="width" from="0" to="254" dur="0.9s" fill="freeze"/>
+    </rect>
+  </g>
+  <g transform="translate(24, 148)">
+    <g transform="translate(0, 1)"><rect x="2" y="1.8" width="8" height="8.4" rx="1.4" fill="none" stroke="#22d3ee" stroke-width="1.2"/><line x1="2" y1="4.4" x2="10" y2="4.4" stroke="#22d3ee" stroke-width="1.1"/></g>
+    <text x="19" y="10" class="label">Repositorios Propios</text>
+    <text x="286" y="10" text-anchor="end" class="value">250</text>
+    <rect x="0" y="17" width="286" height="5" rx="2.5" fill="#181824"/>
+    <rect x="0" y="17" width="238" height="5" rx="2.5" fill="url(#barG2)">
+      <animate attributeName="width" from="0" to="238" dur="0.9s" fill="freeze"/>
+    </rect>
+  </g>
+  <g transform="translate(24, 189)">
+    <g transform="translate(0, 1)"><circle cx="4.8" cy="4.2" r="1.7" fill="none" stroke="#34d399" stroke-width="1.2"/><path d="M1.8 10c.3-1.6 1.5-2.4 3-2.4s2.7.8 3 2.4" fill="none" stroke="#34d399" stroke-width="1.2" stroke-linecap="round"/><path d="M8.3 3.2a1.4 1.4 0 0 1 0 2.6M8.9 7.8c1 .2 1.7.9 1.9 2.1" fill="none" stroke="#34d399" stroke-width="1.1" stroke-linecap="round"/></g>
+    <text x="19" y="10" class="label">Seguidores</text>
+    <text x="286" y="10" text-anchor="end" class="value">2,231</text>
+    <rect x="0" y="17" width="286" height="5" rx="2.5" fill="#181824"/>
+    <rect x="0" y="17" width="255" height="5" rx="2.5" fill="url(#barG3)">
+      <animate attributeName="width" from="0" to="255" dur="0.9s" fill="freeze"/>
+    </rect>
   </g>
 
-  <!-- Commits -->
-  <g transform="translate(22, 95)">
-    <text x="0" y="12" font-family="'Segoe UI', sans-serif" font-size="13" fill="#a9b1d6">🔥 Commits (2026)</text>
-    <text x="310" y="12" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#c0caf5">583</text>
-    <rect x="0" y="17" width="460" height="5" rx="2.5" fill="#2a2b3d"/>
-    <rect x="0" y="17" width="320" height="5" rx="2.5" fill="url(#barPurple)"/>
-  </g>
-
-  <!-- PRs -->
-  <g transform="translate(22, 130)">
-    <text x="0" y="12" font-family="'Segoe UI', sans-serif" font-size="13" fill="#a9b1d6">🔀 Pull Requests</text>
-    <text x="310" y="12" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#c0caf5">24</text>
-    <rect x="0" y="17" width="460" height="5" rx="2.5" fill="#2a2b3d"/>
-    <rect x="0" y="17" width="110" height="5" rx="2.5" fill="url(#barGreen)"/>
-  </g>
-
-  <!-- Issues -->
-  <g transform="translate(22, 165)">
-    <text x="0" y="12" font-family="'Segoe UI', sans-serif" font-size="13" fill="#a9b1d6">🐛 Issues Abiertos</text>
-    <text x="310" y="12" font-family="'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#c0caf5">8</text>
-    <rect x="0" y="17" width="460" height="5" rx="2.5" fill="#2a2b3d"/>
-    <rect x="0" y="17" width="70" height="5" rx="2.5" fill="url(#barOrange)"/>
-  </g>
-
-  <!-- Rank Badge -->
-  <g transform="translate(400, 50)">
-    <circle cx="30" cy="30" r="32" fill="none" stroke="#bb9af7" stroke-width="2.5" opacity="0.8"/>
-    <circle cx="30" cy="30" r="32" fill="none" stroke="#7aa2f7" stroke-width="2.5" opacity="0.3" stroke-dasharray="201" stroke-dashoffset="40"/>
-    <text x="30" y="24" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11" fill="#a9b1d6">RANK</text>
-    <text x="30" y="42" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="20" font-weight="800" fill="#bb9af7" filter="url(#glow)">A+</text>
+  <!-- Animated Dual-Ring Rank Gauge -->
+  <g transform="translate(410, 140)">
+    <rect x="-64" y="-76" width="128" height="152" rx="12" fill="#090910" stroke="#1e2030" stroke-width="1"/>
+    <circle cx="0" cy="-6" r="49" fill="none" stroke="#3b82f6" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 5">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 -6" to="360 0 -6" dur="18s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="-6" r="42" fill="none" stroke="#181824" stroke-width="6"/>
+    <circle cx="0" cy="-6" r="42" fill="none" stroke="url(#ringGrad)" stroke-width="6" stroke-linecap="round"
+            stroke-dasharray="263.9" stroke-dashoffset="41.0" transform="rotate(-90 0 -6)" filter="url(#neonGlow)"/>
+    <text x="0" y="-21" text-anchor="middle" class="rank-lbl">RANK</text>
+    <text x="0" y="9" text-anchor="middle" class="rank-val" filter="url(#neonGlow)">S</text>
+    <text x="0" y="57" text-anchor="middle" class="rank-sub">LIVE METRICS</text>
   </g>
 </svg>

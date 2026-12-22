@@ -1,72 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="310" height="210" viewBox="0 0 310 210">
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" role="img" aria-label="Lenguajes más usados por HectorDanielAyarachiFuentes">
   <defs>
-    <linearGradient id="bgG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1a1b26"/>
-      <stop offset="100%" stop-color="#16213e"/>
+    <linearGradient id="bgLang" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="100%" stop-color="#0c0e17"/>
     </linearGradient>
-    <linearGradient id="headerG" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7aa2f7"/>
-      <stop offset="100%" stop-color="#bb9af7"/>
+    <linearGradient id="neonTopL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
     </linearGradient>
+    <pattern id="microGridL" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
+    </pattern>
+    <clipPath id="pillClip">
+      <rect x="0" y="0" width="332" height="10" rx="5"/>
+    </clipPath>
+    <filter id="langGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
+  <style>
+    .hdr { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #f4f4f5; letter-spacing: 0.8px; }
+    .sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; fill: #71717a; }
+    .lang-name { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 500; fill: #e4e4e7; }
+    .lang-pct { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11.5px; font-weight: 700; }
+  </style>
 
-  <!-- Card background -->
-  <rect width="310" height="210" rx="10" fill="url(#bgG)" stroke="#2a2b3d" stroke-width="1"/>
-  <!-- Left accent border -->
-  <rect x="0" y="0" width="4" height="210" rx="2" fill="url(#headerG)"/>
+  <rect width="380" height="240" rx="14" fill="url(#bgLang)"/>
+  <rect width="380" height="240" rx="14" fill="url(#microGridL)"/>
+  <rect x="0.5" y="0.5" width="379" height="239" rx="14" fill="none" stroke="#27272a" stroke-width="1"/>
+  <rect x="24" y="0" width="332" height="2.2" rx="1.1" fill="url(#neonTopL)"/>
 
   <!-- Header -->
-  <text x="20" y="35" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="15" font-weight="600" fill="url(#headerG)">📊 Top Lenguajes</text>
-  <line x1="20" y1="45" x2="290" y2="45" stroke="#2a2b3d" stroke-width="1"/>
+  <circle cx="29" cy="30" r="4" fill="#a855f7">
+    <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="41" y="34" class="hdr">TOP LENGUAJES</text>
+  <text x="356" y="34" text-anchor="end" class="sub">250 repos</text>
+  <line x1="24" y1="48" x2="356" y2="48" stroke="#1f202c" stroke-width="1"/>
 
-  <!-- Combined progress bar -->
-  <text x="20" y="66" font-family="'Segoe UI', sans-serif" font-size="11" fill="#6b7280">Distribución</text>
-  <!-- Background bar -->
-  <rect x="20" y="72" width="270" height="10" rx="5" fill="#2a2b3d"/>
-  <!-- JS 38% -->
-  <rect x="20"   y="72" width="102" height="10" rx="5" fill="#f7df1e"/>
-  <!-- Fix corners: inner pieces have no radius -->
-  <rect x="82"  y="72" width="40"  height="10" fill="#f7df1e"/>
-  <!-- Python 25% -->
-  <rect x="122" y="72" width="68"  height="10" fill="#3572A5"/>
-  <!-- Java 18% -->
-  <rect x="190" y="72" width="48"  height="10" fill="#b07219"/>
-  <!-- HTML 10% -->
-  <rect x="238" y="72" width="27"  height="10" fill="#e34c26"/>
-  <!-- CSS 9% last -->
-  <rect x="265" y="72" width="25"  height="10" rx="5" fill="#563d7c"/>
-  <!-- Fix left radius of css -->
-  <rect x="265" y="72" width="5"   height="10" fill="#563d7c"/>
+  <!-- Stacked progress bar -->
+  <g transform="translate(24, 62)">
+    <rect width="332" height="10" rx="5" fill="#181824"/>
+    <g clip-path="url(#pillClip)">
+      <rect x="0.0" y="0" width="143.1" height="10" fill="#facc15"/>
+      <rect x="142.1" y="0" width="98.1" height="10" fill="#fb923c"/>
+      <rect x="239.2" y="0" width="54.6" height="10" fill="#a855f7"/>
+      <rect x="292.9" y="0" width="16.9" height="10" fill="#60a5fa"/>
+      <rect x="308.8" y="0" width="9.7" height="10" fill="#38bdf8"/>
+      <rect x="317.5" y="0" width="15.5" height="10" fill="#64748b"/>
+    </g>
+  </g>
 
-  <!-- Language list with percentages -->
-  <!-- JS -->
-  <g transform="translate(20, 97)">
-    <rect width="12" height="12" rx="3" fill="#f7df1e"/>
-    <text x="18" y="11" font-family="'Segoe UI', sans-serif" font-size="12" fill="#c0caf5">JavaScript</text>
-    <text x="200" y="11" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#f7df1e">38.0%</text>
+  <g transform="translate(24, 88)">
+    <circle cx="5" cy="7" r="4" fill="#facc15" filter="url(#langGlow)"/>
+    <text x="17" y="11" class="lang-name">JavaScript</text>
+    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
+    <rect x="150" y="5" width="49" height="4" rx="2" fill="#facc15" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#facc15">42.8%</text>
   </g>
-  <!-- Python -->
-  <g transform="translate(20, 117)">
-    <rect width="12" height="12" rx="3" fill="#3572A5"/>
-    <text x="18" y="11" font-family="'Segoe UI', sans-serif" font-size="12" fill="#c0caf5">Python</text>
-    <text x="200" y="11" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#3572A5">25.0%</text>
+  <g transform="translate(24, 111)">
+    <circle cx="5" cy="7" r="4" fill="#fb923c" filter="url(#langGlow)"/>
+    <text x="17" y="11" class="lang-name">HTML</text>
+    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
+    <rect x="150" y="5" width="33" height="4" rx="2" fill="#fb923c" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#fb923c">29.3%</text>
   </g>
-  <!-- Java -->
-  <g transform="translate(20, 137)">
-    <rect width="12" height="12" rx="3" fill="#b07219"/>
-    <text x="18" y="11" font-family="'Segoe UI', sans-serif" font-size="12" fill="#c0caf5">Java</text>
-    <text x="200" y="11" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#b07219">18.0%</text>
+  <g transform="translate(24, 134)">
+    <circle cx="5" cy="7" r="4" fill="#a855f7" filter="url(#langGlow)"/>
+    <text x="17" y="11" class="lang-name">CSS</text>
+    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
+    <rect x="150" y="5" width="18" height="4" rx="2" fill="#a855f7" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#a855f7">16.2%</text>
   </g>
-  <!-- HTML -->
-  <g transform="translate(20, 157)">
-    <rect width="12" height="12" rx="3" fill="#e34c26"/>
-    <text x="18" y="11" font-family="'Segoe UI', sans-serif" font-size="12" fill="#c0caf5">HTML</text>
-    <text x="200" y="11" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#e34c26">10.0%</text>
+  <g transform="translate(24, 157)">
+    <circle cx="5" cy="7" r="4" fill="#60a5fa" filter="url(#langGlow)"/>
+    <text x="17" y="11" class="lang-name">Python</text>
+    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
+    <rect x="150" y="5" width="8" height="4" rx="2" fill="#60a5fa" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#60a5fa">4.8%</text>
   </g>
-  <!-- CSS -->
-  <g transform="translate(20, 177)">
-    <rect width="12" height="12" rx="3" fill="#563d7c"/>
-    <text x="18" y="11" font-family="'Segoe UI', sans-serif" font-size="12" fill="#c0caf5">CSS</text>
-    <text x="200" y="11" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#a855f7">9.0%</text>
+  <g transform="translate(24, 180)">
+    <circle cx="5" cy="7" r="4" fill="#38bdf8" filter="url(#langGlow)"/>
+    <text x="17" y="11" class="lang-name">TypeScript</text>
+    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
+    <rect x="150" y="5" width="8" height="4" rx="2" fill="#38bdf8" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#38bdf8">2.6%</text>
+  </g>
+  <g transform="translate(24, 203)">
+    <circle cx="5" cy="7" r="4" fill="#64748b" filter="url(#langGlow)"/>
+    <text x="17" y="11" class="lang-name">Otros</text>
+    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
+    <rect x="150" y="5" width="8" height="4" rx="2" fill="#64748b" opacity="0.9"/>
+    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#64748b">4.4%</text>
   </g>
 </svg>
