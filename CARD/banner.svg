@@ -85,9 +85,9 @@
   <text x="48" y="216" class="subtitle">Software Developer  •  AI Agents &amp; Web</text>
 
   <!-- Bottom Left Subtle Tagline -->
-  <g transform="translate(46, 236)">
-    <rect width="290" height="24" rx="6" fill="#09090f" stroke="#1e2030" stroke-width="1"/>
-    <text x="12" y="16" class="hud-lbl">&gt;_ Construyendo con IA, diseñando para personas</text>
+  <g transform="translate(46, 234)">
+    <rect width="348" height="26" rx="7" fill="#09090f" stroke="#1e2030" stroke-width="1"/>
+    <text x="14" y="17" class="hud-lbl">&gt;_ Construyendo con IA, diseñando para personas</text>
   </g>
 
   <!-- Right Side Telemetry Card -->
@@ -97,33 +97,33 @@
     <text x="348" y="22" text-anchor="end" class="hud-ver">v2026</text>
 
     <!-- Guide lines -->
-    <line x1="16" y1="45" x2="348" y2="45" stroke="#181926" stroke-width="1" stroke-dasharray="3 4"/>
-    <line x1="16" y1="78" x2="348" y2="78" stroke="#181926" stroke-width="1" stroke-dasharray="3 4"/>
-    <line x1="16" y1="110" x2="348" y2="110" stroke="#181926" stroke-width="1"/>
+    <line x1="16" y1="48" x2="348" y2="48" stroke="#181926" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="16" y1="80" x2="348" y2="80" stroke="#181926" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="16" y1="112" x2="348" y2="112" stroke="#181926" stroke-width="1"/>
 
     <!-- Area Fill -->
-    <path d="M 18 102 C 64 102, 92 56, 138 70 C 184 84, 224 30, 270 44 C 306 54, 326 24, 344 18 L 344 118 L 18 118 Z"
-          transform="translate(0, 6)" fill="url(#chartFade)"/>
+    <path d="M 18 102 C 64 102, 92 56, 138 70 C 184 84, 224 30, 270 44 C 306 54, 326 24, 344 18 L 344 106 L 18 106 Z"
+          transform="translate(0, 14)" fill="url(#chartFade)"/>
     <!-- Spline Line -->
-    <use href="#splinePath" transform="translate(0, 6)" fill="none" stroke="url(#lineGlow)" stroke-width="2.8" filter="url(#glow)"/>
+    <use href="#splinePath" transform="translate(0, 14)" fill="none" stroke="url(#lineGlow)" stroke-width="2.8" filter="url(#glow)"/>
 
     <!-- Nodes -->
-    <circle cx="138" cy="76" r="4" fill="#08090f" stroke="#8b5cf6" stroke-width="2"/>
-    <circle cx="270" cy="50" r="4" fill="#08090f" stroke="#d946ef" stroke-width="2"/>
+    <circle cx="138" cy="84" r="4" fill="#08090f" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="270" cy="58" r="4" fill="#08090f" stroke="#d946ef" stroke-width="2"/>
 
     <!-- Traveling Pulse Dot -->
-    <circle r="3.5" fill="#ffffff" filter="url(#glow)" transform="translate(0, 6)">
+    <circle r="3.5" fill="#ffffff" filter="url(#glow)" transform="translate(0, 14)">
       <animateMotion dur="4.2s" repeatCount="indefinite">
         <mpath href="#splinePath"/>
       </animateMotion>
     </circle>
 
     <!-- Peak Radar Ping -->
-    <circle cx="344" cy="24" r="6" fill="none" stroke="#ec4899" stroke-width="1.5">
-      <animate attributeName="r" values="4;14;4" dur="2.4s" repeatCount="indefinite"/>
+    <circle cx="344" cy="32" r="6" fill="none" stroke="#ec4899" stroke-width="1.5">
+      <animate attributeName="r" values="4;13;4" dur="2.4s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.9;0;0.9" dur="2.4s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="344" cy="24" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="344" cy="32" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.5"/>
   </g>
 
   <!-- Right Side Pills (aligned 490..854) -->

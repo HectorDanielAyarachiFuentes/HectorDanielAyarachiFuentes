@@ -39,8 +39,11 @@ jobs:
               color: #a1a1aa;
               border: 1px solid #27272a;
               border-radius: 14px;
+              box-sizing: border-box;
             }
+            .items-wrapper { padding: 10px 14px; }
             h1, h2, h3 { color: #7aa2f7; }
             .field svg { fill: #8b5cf6; }
             .calendar .day { outline: 1px solid rgba(255, 255, 255, 0.06); }
+            .calendar rect[fill="#ebedf0"] { fill: #181824 !important; }
           filename: CARD/followers-map.svg
