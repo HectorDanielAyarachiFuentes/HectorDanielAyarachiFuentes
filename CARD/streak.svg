@@ -1,85 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="165" viewBox="0 0 900 165" role="img" aria-label="Racha y actividad histórica de HectorDanielAyarachiFuentes">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-label="Perfil de elevación y rachas de HectorDanielAyarachiFuentes">
   <defs>
-    <linearGradient id="bgStreak" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050507"/>
-      <stop offset="100%" stop-color="#0c0e17"/>
+    <linearGradient id="elevFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64b5f6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#64b5f6" stop-opacity="0.02"/>
     </linearGradient>
-    <linearGradient id="neonStreak" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
+    <linearGradient id="elevLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64b5f6"/>
+      <stop offset="65%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#ff6b35"/>
     </linearGradient>
-    <pattern id="gridStreak" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
-    </pattern>
-    <filter id="glowS" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <path id="elevPath" d="M 454 96 C 502 96, 528 110, 576 110 C 624 110, 650 63, 698 63 C 746 63, 772 58, 820 58"/>
   </defs>
   <style>
-    .kpi-lbl { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; fill: #71717a; letter-spacing: 1.4px; }
-    .kpi-val { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 32px; font-weight: 800; }
-    .kpi-sub { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; fill: #a1a1aa; }
-    .yr-lbl { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; fill: #a1a1aa; font-weight: 600; }
-    .yr-cnt { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; fill: #e4e4e7; font-weight: 700; }
+    .odo-lbl { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; font-weight: 700; fill: #9ca3af; letter-spacing: 1px; }
+    .odo-val { font-family: 'Fira Code', ui-monospace, monospace; font-size: 26px; font-weight: 800; }
+    .odo-sub { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 10px; fill: #6b7280; }
+    .sec-hdr { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; font-weight: 700; fill: #9ca3af; letter-spacing: 1.2px; }
+    .el-val { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; font-weight: 700; }
+    .el-yr { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; font-weight: 700; fill: #e5e0d8; }
   </style>
 
-  <rect width="900" height="165" rx="14" fill="url(#bgStreak)"/>
-  <rect width="900" height="165" rx="14" fill="url(#gridStreak)"/>
-  <rect x="0.5" y="0.5" width="899" height="164" rx="14" fill="none" stroke="#27272a" stroke-width="1"/>
-  <rect x="28" y="0" width="844" height="2.2" rx="1.1" fill="url(#neonStreak)"/>
+  <rect width="900" height="180" rx="10" fill="#131720"/>
+  <rect x="1" y="1" width="898" height="178" rx="10" fill="none" stroke="#2f3848" stroke-width="1.4"/>
+  <circle cx="10" cy="10" r="2.2" fill="#4b5563"/><circle cx="890" cy="10" r="2.2" fill="#4b5563"/>
+  <circle cx="10" cy="170" r="2.2" fill="#4b5563"/><circle cx="890" cy="170" r="2.2" fill="#4b5563"/>
 
-  <!-- 3 KPI Cards -->
-  <rect x="24" y="16" width="272" height="96" rx="10" fill="#090910" stroke="#1e2030" stroke-width="1"/>
-  <rect x="314" y="16" width="272" height="96" rx="10" fill="#0b0b14" stroke="#8b5cf6" stroke-opacity="0.45" stroke-width="1"/>
-  <rect x="604" y="16" width="272" height="96" rx="10" fill="#090910" stroke="#1e2030" stroke-width="1"/>
+  <!-- Left 3 Mechanical Odometer Modules -->
+  <g transform="translate(22, 18)">
+    <!-- Total All-Time -->
+    <rect width="368" height="66" rx="7" fill="#0b0e14" stroke="#2a3342"/>
+    <text x="16" y="21" class="odo-lbl">CONTRIBUCIONES (2023–2026)</text>
+    <text x="16" y="51" class="odo-val" fill="#64b5f6">5,373</text>
+    <text x="352" y="48" text-anchor="end" class="odo-sub">acumulado histórico</text>
 
-  <!-- Left: All-time Contributions -->
-  <g transform="translate(160, 38)">
-    <text x="0" y="0" text-anchor="middle" class="kpi-lbl">CONTRIBUCIONES TOTALES</text>
-    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#38bdf8" filter="url(#glowS)">5,371</text>
-    <text x="0" y="58" text-anchor="middle" class="kpi-sub">Acumulado 2023 – 2026</text>
-  </g>
+    <!-- Current & Longest Streak split -->
+    <g transform="translate(0, 76)">
+      <rect width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
+      <circle cx="15" cy="17" r="3" fill="#ff6b35"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
+      <text x="25" y="20" class="odo-lbl">RACHA ACTUAL</text>
+      <text x="15" y="50" class="odo-val" fill="#ff6b35">1 <tspan font-size="13" fill="#9ca3af">día</tspan></text>
 
-  <!-- Center: Current Streak -->
-  <g transform="translate(450, 38)">
-    <text x="0" y="0" text-anchor="middle" class="kpi-lbl">RACHA ACTUAL</text>
-    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#fb923c" filter="url(#glowS)">2</text>
-    <text x="0" y="58" text-anchor="middle" class="kpi-sub">días consecutivos · hoy</text>
-  </g>
-
-  <!-- Right: Longest Streak -->
-  <g transform="translate(740, 38)">
-    <text x="0" y="0" text-anchor="middle" class="kpi-lbl">RACHA MÁXIMA</text>
-    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#34d399" filter="url(#glowS)">36</text>
-    <text x="0" y="58" text-anchor="middle" class="kpi-sub">días consecutivos · récord</text>
+      <rect x="189" width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
+      <text x="204" y="20" class="odo-lbl">RÉCORD MÁXIMO</text>
+      <text x="204" y="50" class="odo-val" fill="#4ade80">36 <tspan font-size="13" fill="#9ca3af">días</tspan></text>
+    </g>
   </g>
 
-  <!-- Yearly Timeline Footer -->
-  <line x1="24" y1="124" x2="876" y2="124" stroke="#1f202c" stroke-width="1"/>
-  <g transform="translate(28, 136)">
-    <text x="0" y="9" class="yr-lbl">2023</text>
-    <rect x="36" y="2" width="116" height="6" rx="3" fill="#181824"/>
-    <rect x="36" y="2" width="56" height="6" rx="3" fill="#3b82f6" opacity="0.9"/>
-    <text x="196" y="9" text-anchor="end" class="yr-cnt">960</text>
-  </g>
-  <g transform="translate(240, 136)">
-    <text x="0" y="9" class="yr-lbl">2024</text>
-    <rect x="36" y="2" width="116" height="6" rx="3" fill="#181824"/>
-    <rect x="36" y="2" width="35" height="6" rx="3" fill="#3b82f6" opacity="0.9"/>
-    <text x="196" y="9" text-anchor="end" class="yr-cnt">604</text>
-  </g>
-  <g transform="translate(452, 136)">
-    <text x="0" y="9" class="yr-lbl">2025</text>
-    <rect x="36" y="2" width="116" height="6" rx="3" fill="#181824"/>
-    <rect x="36" y="2" width="109" height="6" rx="3" fill="#3b82f6" opacity="0.9"/>
-    <text x="196" y="9" text-anchor="end" class="yr-cnt">1,849</text>
-  </g>
-  <g transform="translate(664, 136)">
-    <text x="0" y="9" class="yr-lbl">2026</text>
-    <rect x="36" y="2" width="116" height="6" rx="3" fill="#181824"/>
-    <rect x="36" y="2" width="116" height="6" rx="3" fill="#ec4899" opacity="0.9"/>
-    <text x="196" y="9" text-anchor="end" class="yr-cnt">1,958</text>
+  <!-- Right Andean Elevation Activity Profile -->
+  <rect x="406" y="18" width="472" height="144" rx="7" fill="#0b0e14" stroke="#2a3342"/>
+  <text x="422" y="36" class="sec-hdr">ELEVATION_PROFILE // ACTIVIDAD POR AÑO</text>
+  <line x1="422" y1="140" x2="862" y2="140" stroke="#242c3a" stroke-width="1"/>
+
+  <path d="M 454 96 C 502 96, 528 110, 576 110 C 624 110, 650 63, 698 63 C 746 63, 772 58, 820 58 L 820 140 L 454 140 Z" fill="url(#elevFill)"/>
+  <use href="#elevPath" fill="none" stroke="url(#elevLine)" stroke-width="2.6" stroke-linecap="round"/>
+  <circle r="3.2" fill="#f4efe6">
+    <animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#elevPath"/></animateMotion>
+  </circle>
+
+  <g>
+    <line x1="454" y1="96" x2="454" y2="140" stroke="#64b5f6" stroke-opacity="0.28" stroke-dasharray="2 3"/>
+    <circle cx="454" cy="96" r="4.5" fill="#0b0e14" stroke="#64b5f6" stroke-width="2.2"/>
+    <text x="454" y="86" text-anchor="middle" class="el-val" fill="#64b5f6">960</text>
+    <text x="454" y="156" text-anchor="middle" class="el-yr">2023</text>
+    <line x1="576" y1="110" x2="576" y2="140" stroke="#64b5f6" stroke-opacity="0.28" stroke-dasharray="2 3"/>
+    <circle cx="576" cy="110" r="4.5" fill="#0b0e14" stroke="#64b5f6" stroke-width="2.2"/>
+    <text x="576" y="100" text-anchor="middle" class="el-val" fill="#64b5f6">604</text>
+    <text x="576" y="156" text-anchor="middle" class="el-yr">2024</text>
+    <line x1="698" y1="63" x2="698" y2="140" stroke="#64b5f6" stroke-opacity="0.28" stroke-dasharray="2 3"/>
+    <circle cx="698" cy="63" r="4.5" fill="#0b0e14" stroke="#64b5f6" stroke-width="2.2"/>
+    <text x="698" y="53" text-anchor="middle" class="el-val" fill="#64b5f6">1,849</text>
+    <text x="698" y="156" text-anchor="middle" class="el-yr">2025</text>
+    <line x1="820" y1="58" x2="820" y2="140" stroke="#ff6b35" stroke-opacity="0.28" stroke-dasharray="2 3"/>
+    <circle cx="820" cy="58" r="4.5" fill="#0b0e14" stroke="#ff6b35" stroke-width="2.2"/>
+    <text x="820" y="48" text-anchor="middle" class="el-val" fill="#ff6b35">1,960</text>
+    <text x="820" y="156" text-anchor="middle" class="el-yr">2026</text>
   </g>
 </svg>

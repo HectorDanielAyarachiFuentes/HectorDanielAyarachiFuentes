@@ -1,105 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" role="img" aria-label="Estadísticas de GitHub de HectorDanielAyarachiFuentes">
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" role="img" aria-label="Panel de telemetría de GitHub">
   <defs>
-    <linearGradient id="bgObsidian" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050507"/>
-      <stop offset="100%" stop-color="#0c0e17"/>
+    <linearGradient id="radarBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0.35"/>
     </linearGradient>
-    <linearGradient id="neonTop" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <pattern id="microGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
+    <pattern id="gridStats" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
     </pattern>
-    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <linearGradient id="barG0" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#818cf8"/></linearGradient>
-    <linearGradient id="barG1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
-    <linearGradient id="barG2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
-    <linearGradient id="barG3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient>
   </defs>
   <style>
-    .hdr { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #f4f4f5; letter-spacing: 0.8px; }
-    .sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; fill: #71717a; }
-    .label { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 500; fill: #a1a1aa; }
-    .value { font-family: 'Fira Code', ui-monospace, monospace; font-size: 12.5px; font-weight: 700; fill: #f4f4f5; }
-    .rank-lbl { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; fill: #a1a1aa; letter-spacing: 1.8px; }
-    .rank-val { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 28px; font-weight: 800; fill: #ffffff; }
-    .rank-sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; fill: #8b5cf6; }
+    .hdr { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11.5px; font-weight: 700; fill: #f4efe6; letter-spacing: 1px; }
+    .hdr-sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; fill: #9ca3af; }
+    .tile-lbl { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; font-weight: 700; fill: #9ca3af; letter-spacing: 0.9px; }
+    .tile-val { font-family: 'Fira Code', ui-monospace, monospace; font-size: 23px; font-weight: 800; }
+    .tile-sub { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 10px; fill: #6b7280; }
+    .rad-lbl { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; font-weight: 700; fill: #4ade80; letter-spacing: 1.5px; }
+    .rad-val { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 28px; font-weight: 900; fill: #f4efe6; }
   </style>
 
-  <rect width="500" height="240" rx="14" fill="url(#bgObsidian)"/>
-  <rect width="500" height="240" rx="14" fill="url(#microGrid)"/>
-  <rect x="0.5" y="0.5" width="499" height="239" rx="14" fill="none" stroke="#27272a" stroke-width="1"/>
-  <rect x="24" y="0" width="452" height="2.2" rx="1.1" fill="url(#neonTop)"/>
-
-  <!-- Ambient radial glow -->
-  <circle cx="410" cy="135" r="78" fill="#8b5cf6" opacity="0.08" filter="url(#neonGlow)"/>
+  <!-- Housing -->
+  <rect width="500" height="240" rx="10" fill="#131720"/>
+  <rect width="500" height="240" rx="10" fill="url(#gridStats)"/>
+  <rect x="1" y="1" width="498" height="238" rx="10" fill="none" stroke="#2f3848" stroke-width="1.4"/>
+  <!-- Corner Screws -->
+  <circle cx="10" cy="10" r="2.2" fill="#4b5563"/><circle cx="490" cy="10" r="2.2" fill="#4b5563"/>
+  <circle cx="10" cy="230" r="2.2" fill="#4b5563"/><circle cx="490" cy="230" r="2.2" fill="#4b5563"/>
 
   <!-- Header -->
-  <circle cx="29" cy="30" r="4" fill="#34d399">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  <rect x="22" y="18" width="456" height="32" rx="4" fill="#191f2b" stroke="#2c3546"/>
+  <circle cx="36" cy="34" r="3.5" fill="#4ade80">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="41" y="34" class="hdr">TELEMETRÍA GITHUB</text>
-  <text x="476" y="34" text-anchor="end" class="sub">311 públicos · 5 forks</text>
-  <line x1="24" y1="48" x2="476" y2="48" stroke="#1f202c" stroke-width="1"/>
+  <text x="48" y="38" class="hdr">FLIGHT_DECK // TELEMETRY</text>
+  <text x="466" y="38" text-anchor="end" class="hdr-sub">5 forks · LIVE</text>
 
-  <g transform="translate(24, 66)">
-    <g transform="translate(0, 1)"><path d="M6 1.2l1.45 2.95 3.25.47-2.35 2.29.55 3.24L6 8.62l-2.9 1.53.55-3.24L1.3 4.62l3.25-.47z" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linejoin="round"/></g>
-    <text x="19" y="10" class="label">Stars Totales</text>
-    <text x="286" y="10" text-anchor="end" class="value">155</text>
-    <rect x="0" y="17" width="286" height="5" rx="2.5" fill="#181824"/>
-    <rect x="0" y="17" width="221" height="5" rx="2.5" fill="url(#barG0)">
-      <animate attributeName="width" from="0" to="221" dur="0.9s" fill="freeze"/>
-    </rect>
+  <g transform="translate(22, 64)">
+    <rect width="134" height="72" rx="6" fill="#0b0e14" stroke="#2a3342" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="72" rx="2" fill="#ff6b35"/>
+    <text x="14" y="18" class="tile-lbl">STARS</text>
+    <text x="14" y="45" class="tile-val" fill="#ff6b35">155</text>
+    <text x="14" y="61" class="tile-sub">totales</text>
   </g>
-  <g transform="translate(24, 107)">
-    <g transform="translate(0, 1)"><path d="M6.4 1.2c.2 1.8-.9 2.7-1.6 3.6-.8 1-1.3 1.9-1.3 3.1A2.7 2.7 0 0 0 6.2 10.6a2.7 2.7 0 0 0 2.7-2.7c0-1.6-.9-2.8-1.5-3.6-.4-.6-.8-1.5-1-3.1z" fill="none" stroke="#ec4899" stroke-width="1.2" stroke-linejoin="round"/></g>
-    <text x="19" y="10" class="label">Contribuciones (2026)</text>
-    <text x="286" y="10" text-anchor="end" class="value">1,958</text>
-    <rect x="0" y="17" width="286" height="5" rx="2.5" fill="#181824"/>
-    <rect x="0" y="17" width="254" height="5" rx="2.5" fill="url(#barG1)">
-      <animate attributeName="width" from="0" to="254" dur="0.9s" fill="freeze"/>
-    </rect>
+  <g transform="translate(166, 64)">
+    <rect width="134" height="72" rx="6" fill="#0b0e14" stroke="#2a3342" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="72" rx="2" fill="#4ade80"/>
+    <text x="14" y="18" class="tile-lbl">COMMITS 2026</text>
+    <text x="14" y="45" class="tile-val" fill="#4ade80">1,960</text>
+    <text x="14" y="61" class="tile-sub">contribuciones</text>
   </g>
-  <g transform="translate(24, 148)">
-    <g transform="translate(0, 1)"><rect x="2" y="1.8" width="8" height="8.4" rx="1.4" fill="none" stroke="#22d3ee" stroke-width="1.2"/><line x1="2" y1="4.4" x2="10" y2="4.4" stroke="#22d3ee" stroke-width="1.1"/></g>
-    <text x="19" y="10" class="label">Repositorios Propios</text>
-    <text x="286" y="10" text-anchor="end" class="value">250</text>
-    <rect x="0" y="17" width="286" height="5" rx="2.5" fill="#181824"/>
-    <rect x="0" y="17" width="238" height="5" rx="2.5" fill="url(#barG2)">
-      <animate attributeName="width" from="0" to="238" dur="0.9s" fill="freeze"/>
-    </rect>
+  <g transform="translate(22, 146)">
+    <rect width="134" height="72" rx="6" fill="#0b0e14" stroke="#2a3342" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="72" rx="2" fill="#64b5f6"/>
+    <text x="14" y="18" class="tile-lbl">REPOSITORIOS</text>
+    <text x="14" y="45" class="tile-val" fill="#64b5f6">250</text>
+    <text x="14" y="61" class="tile-sub">311 públicos</text>
   </g>
-  <g transform="translate(24, 189)">
-    <g transform="translate(0, 1)"><circle cx="4.8" cy="4.2" r="1.7" fill="none" stroke="#34d399" stroke-width="1.2"/><path d="M1.8 10c.3-1.6 1.5-2.4 3-2.4s2.7.8 3 2.4" fill="none" stroke="#34d399" stroke-width="1.2" stroke-linecap="round"/><path d="M8.3 3.2a1.4 1.4 0 0 1 0 2.6M8.9 7.8c1 .2 1.7.9 1.9 2.1" fill="none" stroke="#34d399" stroke-width="1.1" stroke-linecap="round"/></g>
-    <text x="19" y="10" class="label">Seguidores</text>
-    <text x="286" y="10" text-anchor="end" class="value">2,231</text>
-    <rect x="0" y="17" width="286" height="5" rx="2.5" fill="#181824"/>
-    <rect x="0" y="17" width="255" height="5" rx="2.5" fill="url(#barG3)">
-      <animate attributeName="width" from="0" to="255" dur="0.9s" fill="freeze"/>
-    </rect>
+  <g transform="translate(166, 146)">
+    <rect width="134" height="72" rx="6" fill="#0b0e14" stroke="#2a3342" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="72" rx="2" fill="#f5b700"/>
+    <text x="14" y="18" class="tile-lbl">SEGUIDORES</text>
+    <text x="14" y="45" class="tile-val" fill="#f5b700">2,231</text>
+    <text x="14" y="61" class="tile-sub">comunidad</text>
   </g>
 
-  <!-- Animated Dual-Ring Rank Gauge -->
-  <g transform="translate(410, 140)">
-    <rect x="-64" y="-76" width="128" height="152" rx="12" fill="#090910" stroke="#1e2030" stroke-width="1"/>
-    <circle cx="0" cy="-6" r="49" fill="none" stroke="#3b82f6" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 5">
-      <animateTransform attributeName="transform" type="rotate" from="0 0 -6" to="360 0 -6" dur="18s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="0" cy="-6" r="42" fill="none" stroke="#181824" stroke-width="6"/>
-    <circle cx="0" cy="-6" r="42" fill="none" stroke="url(#ringGrad)" stroke-width="6" stroke-linecap="round"
-            stroke-dasharray="263.9" stroke-dashoffset="40.9" transform="rotate(-90 0 -6)" filter="url(#neonGlow)"/>
-    <text x="0" y="-21" text-anchor="middle" class="rank-lbl">RANK</text>
-    <text x="0" y="9" text-anchor="middle" class="rank-val" filter="url(#neonGlow)">S</text>
-    <text x="0" y="57" text-anchor="middle" class="rank-sub">LIVE METRICS</text>
+  <!-- Animated Radar Scope -->
+  <g transform="translate(396, 141)">
+    <rect x="-82" y="-77" width="164" height="154" rx="8" fill="#09100e" stroke="#23362c" stroke-width="1.2"/>
+    <circle cx="0" cy="-6" r="54" fill="#0c1a14" stroke="#1e3d2d" stroke-width="1.2"/>
+    <circle cx="0" cy="-6" r="38" fill="none" stroke="#1e3d2d" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="0" cy="-6" r="22" fill="none" stroke="#1e3d2d" stroke-width="1"/>
+    <line x1="-54" y1="-6" x2="54" y2="-6" stroke="#1a3427" stroke-width="1"/>
+    <line x1="0" y1="-60" x2="0" y2="48" stroke="#1a3427" stroke-width="1"/>
+
+    <!-- Rotating Radar Sweep Wedge -->
+    <g transform="translate(0, -6)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="5.5s" repeatCount="indefinite"/>
+        <path d="M 0 0 L 0 -54 A 54 54 0 0 1 46 -28 Z" fill="url(#radarBeam)"/>
+        <line x1="0" y1="0" x2="0" y2="-54" stroke="#4ade80" stroke-width="1.5" stroke-opacity="0.85"/>
+      </g>
+    </g>
+
+    <!-- Radar Blips -->
+    <circle cx="-26" cy="-24" r="2.5" fill="#ff6b35"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.7s" repeatCount="indefinite"/></circle>
+    <circle cx="30" cy="14" r="2.2" fill="#f5b700"><animate attributeName="opacity" values="0.2;1;0.2" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="18" cy="-34" r="2" fill="#64b5f6"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/></circle>
+
+    <!-- Center Rank Readout -->
+    <circle cx="0" cy="-6" r="20" fill="#0b1310" stroke="#4ade80" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="0" y="2" text-anchor="middle" class="rad-val">S</text>
+    <text x="0" y="65" text-anchor="middle" class="rad-lbl">RANK // SECTOR NQN</text>
   </g>
 </svg>

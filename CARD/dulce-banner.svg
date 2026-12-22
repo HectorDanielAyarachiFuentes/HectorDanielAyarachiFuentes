@@ -1,98 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="195" viewBox="0 0 900 195" role="img" aria-label="Dulce Reina - Jefa de QA">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="175" viewBox="0 0 900 175" role="img" aria-label="Departamento de QA - Dulce Reina">
   <defs>
-    <linearGradient id="bgDulce" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#190724"/>
-      <stop offset="50%" stop-color="#3c0e52"/>
-      <stop offset="100%" stop-color="#69124d"/>
-    </linearGradient>
-    <linearGradient id="titleGold" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="50%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <linearGradient id="borderPink" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f472b6"/>
-      <stop offset="50%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#c084fc"/>
-    </linearGradient>
-    <radialGradient id="blob1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="blob2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="glowGold" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.65"/>
-    </filter>
+    <pattern id="dotQa" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+    <pattern id="stripeQa" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="16" fill="#f5b700" fill-opacity="0.85"/>
+      <rect x="8" width="8" height="16" fill="#181c26"/>
+    </pattern>
   </defs>
+  <style>
+    .dept { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; font-weight: 700; fill: #ff6b35; letter-spacing: 2px; }
+    .hero { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 40px; font-weight: 900; fill: #f4efe6; letter-spacing: -1px; }
+    .sub { font-family: Georgia, 'Times New Roman', serif; font-size: 14px; font-style: italic; fill: #d1d5db; }
+    .stamp { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; font-weight: 800; fill: #4ade80; letter-spacing: 1.5px; }
+    .stamp-sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 8.5px; fill: #4ade80; letter-spacing: 1px; }
+  </style>
 
-  <rect width="900" height="195" rx="16" fill="url(#bgDulce)"/>
-  <ellipse cx="210" cy="98" rx="220" ry="120" fill="url(#blob1)">
-    <animate attributeName="opacity" values="0.6;1;0.6" dur="5s" repeatCount="indefinite"/>
-  </ellipse>
-  <ellipse cx="700" cy="98" rx="230" ry="120" fill="url(#blob2)">
-    <animate attributeName="opacity" values="0.6;1;0.6" dur="6.5s" repeatCount="indefinite"/>
-  </ellipse>
-  <rect x="0.5" y="0.5" width="899" height="194" rx="16" fill="none" stroke="url(#borderPink)" stroke-opacity="0.5" stroke-width="1.2"/>
+  <rect width="900" height="175" rx="10" fill="#131720"/>
+  <rect width="900" height="175" rx="10" fill="url(#dotQa)"/>
+  <rect x="1" y="1" width="898" height="173" rx="10" fill="none" stroke="#2f3848" stroke-width="1.4"/>
 
-  <!-- Floating Vector Hearts -->
-  <g filter="url(#softShadow)">
-    <path d="M 0,10 C 0,4 5,0 10,3 C 12,4 13,6 13,6 C 13,6 14,4 16,3 C 21,0 26,4 26,10 C 26,17 13,25 13,25 C 13,25 0,17 0,10 Z" fill="#fb7185" opacity="0.85" transform="translate(135,34) scale(0.8)">
-      <animateTransform attributeName="transform" type="translate" values="135,34; 135,24; 135,34" dur="4.2s" repeatCount="indefinite"/>
-    </path>
-    <path d="M 0,10 C 0,4 5,0 10,3 C 12,4 13,6 13,6 C 13,6 14,4 16,3 C 21,0 26,4 26,10 C 26,17 13,25 13,25 C 13,25 0,17 0,10 Z" fill="#ffffff" opacity="0.7" transform="translate(210,138) scale(0.65)">
-      <animateTransform attributeName="transform" type="translate" values="210,138; 210,128; 210,138" dur="5s" repeatCount="indefinite"/>
-    </path>
-    <path d="M 0,10 C 0,4 5,0 10,3 C 12,4 13,6 13,6 C 13,6 14,4 16,3 C 21,0 26,4 26,10 C 26,17 13,25 13,25 C 13,25 0,17 0,10 Z" fill="#fb7185" opacity="0.85" transform="translate(740,38) scale(0.85)">
-      <animateTransform attributeName="transform" type="translate" values="740,38; 740,26; 740,38" dur="3.8s" repeatCount="indefinite"/>
-    </path>
-    <path d="M 0,10 C 0,4 5,0 10,3 C 12,4 13,6 13,6 C 13,6 14,4 16,3 C 21,0 26,4 26,10 C 26,17 13,25 13,25 C 13,25 0,17 0,10 Z" fill="#ffffff" opacity="0.75" transform="translate(680,140) scale(0.6)">
-      <animateTransform attributeName="transform" type="translate" values="680,140; 680,130; 680,140" dur="4.6s" repeatCount="indefinite"/>
-    </path>
+  <!-- Top QA Hazard Accent Strip -->
+  <rect x="2" y="2" width="896" height="7" rx="3" fill="url(#stripeQa)" opacity="0.75"/>
+
+  <!-- Left Golden QA Seal & Crown -->
+  <g transform="translate(88, 92)">
+    <circle cx="0" cy="0" r="44" fill="#1b1815" stroke="#f5b700" stroke-width="2" stroke-dasharray="5 3">
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="36s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="35" fill="#231c12" stroke="#f5b700" stroke-opacity="0.5" stroke-width="1"/>
+    <!-- Paw Print Emblem -->
+    <ellipse cx="0" cy="9" rx="12" ry="9.5" fill="#f5b700"/>
+    <circle cx="-10" cy="-2" r="4.2" fill="#f5b700"/>
+    <circle cx="-3" cy="-6" r="4.2" fill="#f5b700"/>
+    <circle cx="5" cy="-6" r="4.2" fill="#f5b700"/>
+    <circle cx="11" cy="-1" r="4.2" fill="#f5b700"/>
+    <!-- Tiny Crown above paw -->
+    <path d="M -9 -15 L -11 -24 L -4 -19 L 0 -26 L 4 -19 L 11 -24 L 9 -15 Z" fill="#ff6b35"/>
   </g>
 
-  <!-- Sparkles -->
-  <g fill="#fde047">
-    <circle cx="115" cy="145" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/></circle>
-    <circle cx="275" cy="48" r="1.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/></circle>
-    <circle cx="625" cy="44" r="2"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.6s" repeatCount="indefinite"/></circle>
-    <circle cx="790" cy="148" r="1.8"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.9s" repeatCount="indefinite"/></circle>
+  <!-- Center Press-Pass Typography -->
+  <text x="164" y="54" class="dept">QA_DEPARTMENT // OFFICIAL INSPECTOR</text>
+  <text x="164" y="102" class="hero">Dulce Reina</text>
+  <text x="164" y="134" class="sub">"La verdadera jefa del código · Experta en mimos, siestas y cero bugs en producción."</text>
+
+  <!-- Right Angled QA Ink Stamp -->
+  <g transform="translate(788, 94) rotate(-8)">
+    <rect x="-78" y="-32" width="156" height="64" rx="8" fill="#0d1e15" fill-opacity="0.8" stroke="#4ade80" stroke-width="2.2"/>
+    <rect x="-72" y="-26" width="144" height="52" rx="5" fill="none" stroke="#4ade80" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 2"/>
+    <text x="0" y="-4" text-anchor="middle" class="stamp">QA APPROVED</text>
+    <text x="0" y="15" text-anchor="middle" class="stamp-sub">100% MIMOS · NQN</text>
   </g>
-
-  <!-- Golden Paw Prints -->
-  <g transform="translate(68, 92)" filter="url(#softShadow)">
-    <ellipse cx="0" cy="16" rx="14" ry="11" fill="url(#titleGold)"/>
-    <circle cx="-11" cy="4" r="5" fill="url(#titleGold)"/>
-    <circle cx="-3" cy="0" r="5" fill="url(#titleGold)"/>
-    <circle cx="6" cy="0" r="5" fill="url(#titleGold)"/>
-    <circle cx="13" cy="5" r="5" fill="url(#titleGold)"/>
-  </g>
-  <g transform="translate(832, 92)" filter="url(#softShadow)">
-    <ellipse cx="0" cy="16" rx="14" ry="11" fill="url(#titleGold)"/>
-    <circle cx="-11" cy="4" r="5" fill="url(#titleGold)"/>
-    <circle cx="-3" cy="0" r="5" fill="url(#titleGold)"/>
-    <circle cx="6" cy="0" r="5" fill="url(#titleGold)"/>
-    <circle cx="13" cy="5" r="5" fill="url(#titleGold)"/>
-  </g>
-
-  <!-- Golden Crown above Title -->
-  <path d="M 432,44 L 436,27 L 444,35 L 450,23 L 456,35 L 464,27 L 468,44 Z" fill="url(#titleGold)" filter="url(#glowGold)"/>
-  <circle cx="436" cy="25" r="2" fill="#ffffff"/>
-  <circle cx="450" cy="21" r="2.4" fill="#ffffff"/>
-  <circle cx="464" cy="25" r="2" fill="#ffffff"/>
-
-  <!-- Main Typography -->
-  <text x="450" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="900" fill="#000000" opacity="0.55" transform="translate(0, 3)">DULCE REINA</text>
-  <text x="450" y="96" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="900" fill="url(#titleGold)" filter="url(#glowGold)" letter-spacing="2">DULCE REINA</text>
-
-  <text x="450" y="132" text-anchor="middle" font-family="'Fira Code', ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#fde047" letter-spacing="5">LA VERDADERA JEFA DEL CÓDIGO</text>
-  <text x="450" y="164" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#f8fafc" font-style="italic" filter="url(#softShadow)">
-    "Experta en mimos, lengüetazos y detectar bugs antes que producción"
-  </text>
 </svg>

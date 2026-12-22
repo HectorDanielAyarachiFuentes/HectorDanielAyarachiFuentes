@@ -1,98 +1,158 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" role="img" aria-label="Lenguajes más usados por HectorDanielAyarachiFuentes">
-  <defs>
-    <linearGradient id="bgLang" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050507"/>
-      <stop offset="100%" stop-color="#0c0e17"/>
-    </linearGradient>
-    <linearGradient id="neonTopL" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <pattern id="microGridL" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
-    </pattern>
-    <clipPath id="pillClip">
-      <rect x="0" y="0" width="332" height="10" rx="5"/>
-    </clipPath>
-    <filter id="langGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" role="img" aria-label="Matriz de lenguajes de HectorDanielAyarachiFuentes">
   <style>
-    .hdr { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #f4f4f5; letter-spacing: 0.8px; }
-    .sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; fill: #71717a; }
-    .lang-name { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 500; fill: #e4e4e7; }
-    .lang-pct { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11.5px; font-weight: 700; }
+    .hdr { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11.5px; font-weight: 700; fill: #f4efe6; letter-spacing: 0.8px; }
+    .hdr-sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 8.5px; font-weight: 700; fill: #ff6b35; }
+    .leg-name { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11.5px; font-weight: 700; fill: #e5e0d8; }
+    .leg-pct { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; font-weight: 700; }
+    .foot { font-family: 'Fira Code', ui-monospace, monospace; font-size: 8.5px; fill: #6b7280; }
   </style>
 
-  <rect width="380" height="240" rx="14" fill="url(#bgLang)"/>
-  <rect width="380" height="240" rx="14" fill="url(#microGridL)"/>
-  <rect x="0.5" y="0.5" width="379" height="239" rx="14" fill="none" stroke="#27272a" stroke-width="1"/>
-  <rect x="24" y="0" width="332" height="2.2" rx="1.1" fill="url(#neonTopL)"/>
+  <rect width="380" height="240" rx="10" fill="#131720"/>
+  <rect x="1" y="1" width="378" height="238" rx="10" fill="none" stroke="#2f3848" stroke-width="1.4"/>
+  <circle cx="10" cy="10" r="2.2" fill="#4b5563"/><circle cx="370" cy="10" r="2.2" fill="#4b5563"/>
+  <circle cx="10" cy="230" r="2.2" fill="#4b5563"/><circle cx="370" cy="230" r="2.2" fill="#4b5563"/>
 
   <!-- Header -->
-  <circle cx="29" cy="30" r="4" fill="#a855f7">
-    <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/>
-  </circle>
-  <text x="41" y="34" class="hdr">TOP LENGUAJES</text>
-  <text x="356" y="34" text-anchor="end" class="sub">por código</text>
-  <line x1="24" y1="48" x2="356" y2="48" stroke="#1f202c" stroke-width="1"/>
+  <rect x="20" y="18" width="340" height="32" rx="4" fill="#191f2b" stroke="#2c3546"/>
+  <rect x="30" y="27" width="5" height="14" rx="1" fill="#f5b700"/>
+  <text x="43" y="38" class="hdr">CODE_MATRIX // 10×10</text>
+  <text x="348" y="38" text-anchor="end" class="hdr-sub">250 REPOS</text>
 
-  <!-- Stacked progress bar -->
-  <g transform="translate(24, 62)">
-    <rect width="332" height="10" rx="5" fill="#181824"/>
-    <g clip-path="url(#pillClip)">
-      <rect x="0.0" y="0" width="116.6" height="10" fill="#facc15"/>
-      <rect x="115.6" y="0" width="77.6" height="10" fill="#fb923c"/>
-      <rect x="192.2" y="0" width="52.3" height="10" fill="#60a5fa"/>
-      <rect x="243.6" y="0" width="48.1" height="10" fill="#f97316"/>
-      <rect x="290.7" y="0" width="22.0" height="10" fill="#a855f7"/>
-      <rect x="311.6" y="0" width="21.4" height="10" fill="#64748b"/>
-    </g>
+  <!-- 10x10 LED Waffle Display -->
+  <rect x="20" y="64" width="151" height="151" rx="8" fill="#0b0e14" stroke="#2a3342"/>
+  <g transform="translate(27, 71)">
+    <rect x="0" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="14" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="28" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="42" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="56" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="70" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="84" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="98" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="112" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="126" y="0" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="0" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="14" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="28" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="42" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="56" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="70" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="84" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="98" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="112" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="126" y="14" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="0" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="14" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="28" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="42" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="56" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="70" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="84" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="98" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="112" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="126" y="28" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="0" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="14" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="28" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="42" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="56" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="70" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="84" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="98" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="112" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="126" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="0" y="56" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="14" y="56" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="28" y="56" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="42" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="56" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="70" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="84" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="98" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="112" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="126" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="0" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="14" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="28" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="42" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="56" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="70" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="84" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="98" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="112" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="126" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="0" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="14" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="28" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="42" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="56" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="70" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="84" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="98" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="112" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="126" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="0" y="98" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="14" y="98" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="28" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="42" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="56" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="70" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="84" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="98" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="112" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="126" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="0" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="14" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="28" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="42" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="56" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="70" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="84" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="98" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="112" y="112" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="126" y="112" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="0" y="126" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="14" y="126" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="28" y="126" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="42" y="126" width="11" height="11" rx="2.2" fill="#38bdf8"/>
+    <rect x="56" y="126" width="11" height="11" rx="2.2" fill="#38bdf8"/>
+    <rect x="70" y="126" width="11" height="11" rx="2.2" fill="#38bdf8"/>
+    <rect x="84" y="126" width="11" height="11" rx="2.2" fill="#64748b"/>
+    <rect x="98" y="126" width="11" height="11" rx="2.2" fill="#64748b"/>
+    <rect x="112" y="126" width="11" height="11" rx="2.2" fill="#64748b"/>
+    <rect x="126" y="126" width="11" height="11" rx="2.2" fill="#64748b"/>
   </g>
 
-  <g transform="translate(24, 88)">
-    <circle cx="5" cy="7" r="4" fill="#facc15" filter="url(#langGlow)"/>
-    <text x="17" y="11" class="lang-name">JavaScript</text>
-    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="40" height="4" rx="2" fill="#facc15" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#facc15">34.8%</text>
+  <!-- Legend -->
+  <g transform="translate(184, 70)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#f5b700"/>
+    <text x="16" y="11" class="leg-name">JavaScript</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#f5b700">42.8%</text>
   </g>
-  <g transform="translate(24, 111)">
-    <circle cx="5" cy="7" r="4" fill="#fb923c" filter="url(#langGlow)"/>
-    <text x="17" y="11" class="lang-name">HTML</text>
-    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="26" height="4" rx="2" fill="#fb923c" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#fb923c">23.1%</text>
+  <g transform="translate(184, 94)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#ff6b35"/>
+    <text x="16" y="11" class="leg-name">HTML</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#ff6b35">29.3%</text>
   </g>
-  <g transform="translate(24, 134)">
-    <circle cx="5" cy="7" r="4" fill="#60a5fa" filter="url(#langGlow)"/>
-    <text x="17" y="11" class="lang-name">Python</text>
-    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="17" height="4" rx="2" fill="#60a5fa" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#60a5fa">15.5%</text>
+  <g transform="translate(184, 118)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#4ade80"/>
+    <text x="16" y="11" class="leg-name">CSS</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#4ade80">16.2%</text>
   </g>
-  <g transform="translate(24, 157)">
-    <circle cx="5" cy="7" r="4" fill="#f97316" filter="url(#langGlow)"/>
-    <text x="17" y="11" class="lang-name">Rust</text>
-    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="16" height="4" rx="2" fill="#f97316" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#f97316">14.2%</text>
+  <g transform="translate(184, 142)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#64b5f6"/>
+    <text x="16" y="11" class="leg-name">Python</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64b5f6">4.8%</text>
   </g>
-  <g transform="translate(24, 180)">
-    <circle cx="5" cy="7" r="4" fill="#a855f7" filter="url(#langGlow)"/>
-    <text x="17" y="11" class="lang-name">CSS</text>
-    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="8" height="4" rx="2" fill="#a855f7" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#a855f7">6.3%</text>
+  <g transform="translate(184, 166)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#38bdf8"/>
+    <text x="16" y="11" class="leg-name">TypeScript</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#38bdf8">2.6%</text>
   </g>
-  <g transform="translate(24, 203)">
-    <circle cx="5" cy="7" r="4" fill="#64748b" filter="url(#langGlow)"/>
-    <text x="17" y="11" class="lang-name">Otros</text>
-    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="8" height="4" rx="2" fill="#64748b" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="#64748b">6.1%</text>
+  <g transform="translate(184, 190)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#64748b"/>
+    <text x="16" y="11" class="leg-name">Otros</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64748b">4.4%</text>
   </g>
+  <text x="270" y="220" text-anchor="middle" class="foot">1 LED = 1% DEL CÓDIGO</text>
 </svg>

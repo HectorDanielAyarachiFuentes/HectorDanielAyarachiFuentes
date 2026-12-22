@@ -1,236 +1,230 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-label="Tech Stack y Arsenal de IA">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 456" width="900" height="456" role="img" aria-label="Esquema modular de hardware y stack tecnológico">
   <defs>
-    <linearGradient id="bgStack" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050507"/>
-      <stop offset="100%" stop-color="#0c0d16"/>
+    <linearGradient id="pcbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f131a"/>
+      <stop offset="100%" stop-color="#141923"/>
     </linearGradient>
-    <pattern id="gridStack" width="36" height="36" patternUnits="userSpaceOnUse">
-      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
+    <pattern id="blueprint" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#64b5f6" stroke-opacity="0.06" stroke-width="0.8"/>
     </pattern>
-    <linearGradient id="headerLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <path id="busMid1" d="M 190 184 L 190 198 L 430 198 L 430 212"/>
+    <path id="busMid2" d="M 710 184 L 710 198 L 470 198 L 470 212"/>
+    <path id="busBot" d="M 450 316 L 450 342"/>
   </defs>
 
   <style>
-    .title { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 23px; font-weight: 800; fill: #ffffff; letter-spacing: -0.6px; }
-    .tag { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; fill: #71717a; }
-    .cat { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; font-weight: 700; fill: #a1a1aa; letter-spacing: 1.6px; text-transform: uppercase; }
-    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 600; fill: #e4e4e7; }
-    .pct { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; fill: #71717a; }
+    .hdr-title { font-family: 'Fira Code', ui-monospace, monospace; font-size: 13px; font-weight: 700; fill: #f4efe6; letter-spacing: 1.4px; }
+    .hdr-rev { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; font-weight: 700; fill: #ff6b35; letter-spacing: 1px; }
+    .rack-id { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
+    .chip-lbl { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 700; fill: #f4efe6; }
+    .chip-sub { font-family: 'Fira Code', ui-monospace, monospace; font-size: 8.5px; fill: #8b95a5; }
+    .ruler { font-family: 'Fira Code', ui-monospace, monospace; font-size: 8px; fill: #4b5563; }
   </style>
 
-  <!-- Canvas -->
-  <rect width="900" height="470" rx="16" fill="url(#bgStack)"/>
-  <rect width="900" height="470" rx="16" fill="url(#gridStack)"/>
-  <circle cx="800" cy="240" r="180" fill="#8b5cf6" opacity="0.06" filter="url(#glow)">
-    <animate attributeName="r" values="160;205;160" dur="8s" repeatCount="indefinite"/>
+  <!-- Schematic Base -->
+  <rect width="900" height="456" rx="12" fill="url(#pcbBg)"/>
+  <rect width="900" height="456" rx="12" fill="url(#blueprint)"/>
+  <rect x="1" y="1" width="898" height="454" rx="12" fill="none" stroke="#2d3646" stroke-width="1.5"/>
+
+  <!-- Coordinate Ruler Labels -->
+  <text x="16" y="130" class="ruler">R1</text>
+  <text x="16" y="268" class="ruler">R2</text>
+  <text x="16" y="395" class="ruler">R3</text>
+
+  <!-- Top Schematic Title Bar -->
+  <rect x="34" y="18" width="832" height="34" rx="5" fill="#171c26" stroke="#2f394a" stroke-width="1"/>
+  <rect x="44" y="27" width="6" height="16" rx="1" fill="#ff6b35"/>
+  <text x="60" y="39" class="hdr-title">SYSTEM_ARCHITECTURE // STACK &amp; MODULES SCHEMATIC</text>
+  <rect x="752" y="24" width="104" height="22" rx="3" fill="#231715" stroke="#ff6b35" stroke-opacity="0.6" stroke-width="1"/>
+  <text x="804" y="39" text-anchor="middle" class="hdr-rev">REV · 2026.12</text>
+
+  <!-- PCB Routing Traces & Solder Pads -->
+  <g fill="none" stroke="#364359" stroke-width="2.2">
+    <use href="#busMid1"/>
+    <use href="#busMid2"/>
+    <use href="#busBot"/>
+  </g>
+  <g fill="#151922" stroke="#ff6b35" stroke-width="1.5">
+    <circle cx="190" cy="184" r="3.5"/><circle cx="710" cy="184" r="3.5"/>
+  </g>
+  <g fill="#151922" stroke="#64b5f6" stroke-width="1.5">
+    <circle cx="430" cy="212" r="3.5"/><circle cx="470" cy="212" r="3.5"/>
+  </g>
+  <g fill="#151922" stroke="#4ade80" stroke-width="1.5">
+    <circle cx="450" cy="316" r="3.5"/><circle cx="450" cy="342" r="3.5"/>
+  </g>
+  <circle r="3.2" fill="#ff6b35">
+    <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#busMid1"/></animateMotion>
   </circle>
-  <rect x="0.5" y="0.5" width="899" height="469" rx="16" fill="none" stroke="#27272a" stroke-width="1"/>
-  <rect x="28" y="0" width="844" height="2.4" rx="1.2" fill="url(#headerLine)"/>
+  <circle r="3.2" fill="#64b5f6">
+    <animateMotion dur="3.4s" begin="1.1s" repeatCount="indefinite"><mpath href="#busMid2"/></animateMotion>
+  </circle>
+  <circle r="3.2" fill="#4ade80">
+    <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#busBot"/></animateMotion>
+  </circle>
 
-  <!-- Title Bar -->
-  <text x="42" y="48" class="title">Tech Stack &amp; AI Arsenal</text>
-  <text x="858" y="46" text-anchor="end" class="tag">STACK ACTUALIZADO · 2026</text>
-  <rect x="42" y="64" width="260" height="2" fill="url(#headerLine)"/>
-  <rect x="302" y="64.5" width="556" height="1" fill="#1f202c"/>
+  <!-- ================= RACK 01: AI_CORE (ORANGE) ================= -->
+  <g transform="translate(34, 68)">
+    <rect width="832" height="116" rx="8" fill="#151922" stroke="#313b4d" stroke-width="1.2"/>
+    <!-- Mounting screws -->
+    <circle cx="11" cy="11" r="2.2" fill="#4b5563"/><circle cx="821" cy="11" r="2.2" fill="#4b5563"/>
+    <circle cx="11" cy="105" r="2.2" fill="#4b5563"/><circle cx="821" cy="105" r="2.2" fill="#4b5563"/>
+    <!-- Header tag -->
+    <rect x="22" y="10" width="234" height="20" rx="3" fill="#271915" stroke="#ff6b35" stroke-opacity="0.5"/>
+    <text x="32" y="24" class="rack-id" fill="#ff6b35">01 // AI_CORE &amp; AUTOMATION</text>
 
-  <!-- ================= 1. IA, AGENTES & AUTOMATIZACIÓN ================= -->
-  <g transform="translate(42, 92)">
-    <circle cx="5" cy="10" r="3.5" fill="#a855f7" filter="url(#glow)"/>
-    <text x="16" y="14" class="cat">IA, Agentes &amp; Automatización</text>
-
-    <g transform="translate(0, 28)">
-      <!-- 1. LLMs & Prompts -->
+    <!-- 6 Bespoke Chips -->
+    <g transform="translate(22, 42)">
+      <!-- Chip 1: LLMs -->
       <g transform="translate(0, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#8b5cf6" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">LLMs</text>
-        <text x="116" y="23" text-anchor="end" class="pct">92%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="96" height="4" rx="2" fill="#8b5cf6"/>
+        <rect width="124" height="58" rx="6" fill="#1b202b" stroke="#364154"/>
+        <rect x="10" y="13" width="16" height="16" rx="3" fill="none" stroke="#ff6b35" stroke-width="1.4"/>
+        <rect x="14" y="17" width="8" height="8" rx="1" fill="#ff6b35"/>
+        <text x="33" y="24" class="chip-lbl">LLMs</text>
+        <text x="10" y="46" class="chip-sub">PROMPTS · EVALS</text>
       </g>
-      <!-- 2. MCP Protocol -->
-      <g transform="translate(138, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#38bdf8" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">MCP</text>
-        <text x="116" y="23" text-anchor="end" class="pct">88%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="91" height="4" rx="2" fill="#38bdf8"/>
+      <!-- Chip 2: MCP -->
+      <g transform="translate(133, 0)">
+        <rect width="124" height="58" rx="6" fill="#1b202b" stroke="#364154"/>
+        <circle cx="14" cy="21" r="3" fill="none" stroke="#ff6b35" stroke-width="1.4"/>
+        <circle cx="24" cy="21" r="3" fill="#ff6b35"/>
+        <line x1="17" y1="21" x2="21" y2="21" stroke="#ff6b35" stroke-width="1.4"/>
+        <text x="33" y="24" class="chip-lbl">MCP</text>
+        <text x="10" y="46" class="chip-sub">TOOL SERVERS</text>
       </g>
-      <!-- 3. RAG Systems -->
-      <g transform="translate(276, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#ec4899" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">RAG</text>
-        <text x="116" y="23" text-anchor="end" class="pct">82%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="85" height="4" rx="2" fill="#ec4899"/>
+      <!-- Chip 3: RAG -->
+      <g transform="translate(266, 0)">
+        <rect width="124" height="58" rx="6" fill="#1b202b" stroke="#364154"/>
+        <path d="M 10 15 H 24 M 10 21 H 24 M 10 27 H 20" stroke="#ff6b35" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="33" y="24" class="chip-lbl">RAG</text>
+        <text x="10" y="46" class="chip-sub">DOCS · SEARCH</text>
       </g>
-      <!-- 4. AI Agents -->
-      <g transform="translate(414, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#a855f7" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">AI Agents</text>
-        <text x="116" y="23" text-anchor="end" class="pct">90%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="94" height="4" rx="2" fill="#a855f7"/>
+      <!-- Chip 4: Agents -->
+      <g transform="translate(399, 0)">
+        <rect width="124" height="58" rx="6" fill="#1b202b" stroke="#364154"/>
+        <polygon points="18,12 26,20 18,28 10,20" fill="none" stroke="#ff6b35" stroke-width="1.4"/>
+        <circle cx="18" cy="20" r="2.2" fill="#ff6b35"/>
+        <text x="33" y="24" class="chip-lbl">AI Agents</text>
+        <text x="10" y="46" class="chip-sub">WORKFLOWS</text>
       </g>
-      <!-- 5. Python -->
-      <g transform="translate(552, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#60a5fa" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">Python</text>
-        <text x="116" y="23" text-anchor="end" class="pct">86%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="89" height="4" rx="2" fill="#60a5fa"/>
+      <!-- Chip 5: Python -->
+      <g transform="translate(532, 0)">
+        <rect width="124" height="58" rx="6" fill="#1b202b" stroke="#364154"/>
+        <path d="M 12 16 H 22 V 21 H 14 V 26 H 24" fill="none" stroke="#f5b700" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="33" y="24" class="chip-lbl">Python</text>
+        <text x="10" y="46" class="chip-sub">SCRIPTS · CLI</text>
       </g>
-      <!-- 6. Voice / TTS -->
-      <g transform="translate(690, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#22d3ee" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">Speech/TTS</text>
-        <text x="116" y="23" text-anchor="end" class="pct">84%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="87" height="4" rx="2" fill="#22d3ee"/>
+      <!-- Chip 6: TTS -->
+      <g transform="translate(665, 0)">
+        <rect width="124" height="58" rx="6" fill="#1b202b" stroke="#364154"/>
+        <path d="M 10 21 V 17 M 14 24 V 14 M 18 22 V 16 M 22 25 V 13" stroke="#ff6b35" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="33" y="24" class="chip-lbl">Speech/TTS</text>
+        <text x="10" y="46" class="chip-sub">VOICE · AUDIO</text>
       </g>
     </g>
   </g>
 
-  <!-- ================= 2. FRONTEND, WEB & EXTENSIONES ================= -->
-  <g transform="translate(42, 206)">
-    <circle cx="5" cy="10" r="3.5" fill="#38bdf8" filter="url(#glow)"/>
-    <text x="16" y="14" class="cat">Frontend, Web &amp; Extensiones</text>
+  <!-- ================= RACK 02: WEB_ENGINE (CELESTE) ================= -->
+  <g transform="translate(34, 212)">
+    <rect width="832" height="104" rx="8" fill="#151922" stroke="#313b4d" stroke-width="1.2"/>
+    <circle cx="11" cy="11" r="2.2" fill="#4b5563"/><circle cx="821" cy="11" r="2.2" fill="#4b5563"/>
+    <circle cx="11" cy="93" r="2.2" fill="#4b5563"/><circle cx="821" cy="93" r="2.2" fill="#4b5563"/>
+    <rect x="22" y="10" width="234" height="20" rx="3" fill="#122132" stroke="#64b5f6" stroke-opacity="0.5"/>
+    <text x="32" y="24" class="rack-id" fill="#64b5f6">02 // WEB_ENGINE &amp; ADD-ONS</text>
 
-    <g transform="translate(0, 28)">
-      <!-- 1. JavaScript -->
+    <g transform="translate(22, 38)">
       <g transform="translate(0, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#facc15" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">JavaScript</text>
-        <text x="116" y="23" text-anchor="end" class="pct">94%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="98" height="4" rx="2" fill="#facc15"/>
+        <rect width="124" height="52" rx="6" fill="#1b202b" stroke="#364154"/>
+        <rect x="10" y="12" width="16" height="16" rx="2" fill="#f5b700"/>
+        <text x="13" y="24" font-family="monospace" font-size="9" font-weight="900" fill="#111">JS</text>
+        <text x="33" y="24" class="chip-lbl">JavaScript</text>
+        <text x="10" y="42" class="chip-sub">ES6+ · DOM</text>
       </g>
-      <!-- 2. TypeScript -->
-      <g transform="translate(138, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#38bdf8" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">TypeScript</text>
-        <text x="116" y="23" text-anchor="end" class="pct">84%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="87" height="4" rx="2" fill="#38bdf8"/>
+      <g transform="translate(133, 0)">
+        <rect width="124" height="52" rx="6" fill="#1b202b" stroke="#364154"/>
+        <rect x="10" y="12" width="16" height="16" rx="2" fill="#64b5f6"/>
+        <text x="12.5" y="24" font-family="monospace" font-size="9" font-weight="900" fill="#111">TS</text>
+        <text x="33" y="24" class="chip-lbl">TypeScript</text>
+        <text x="10" y="42" class="chip-sub">NODE · MCP</text>
       </g>
-      <!-- 3. HTML5 -->
-      <g transform="translate(276, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#fb923c" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">HTML5</text>
-        <text x="116" y="23" text-anchor="end" class="pct">95%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="99" height="4" rx="2" fill="#fb923c"/>
+      <g transform="translate(266, 0)">
+        <rect width="124" height="52" rx="6" fill="#1b202b" stroke="#364154"/>
+        <path d="M 14 14 L 10 20 L 14 26 M 22 14 L 26 20 L 22 26" fill="none" stroke="#64b5f6" stroke-width="1.5" stroke-linecap="round"/>
+        <text x="33" y="24" class="chip-lbl">HTML / CSS</text>
+        <text x="10" y="42" class="chip-sub">SCSS · UI</text>
       </g>
-      <!-- 4. CSS3 / SCSS -->
-      <g transform="translate(414, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#a855f7" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">CSS / SCSS</text>
-        <text x="116" y="23" text-anchor="end" class="pct">92%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="96" height="4" rx="2" fill="#a855f7"/>
+      <g transform="translate(399, 0)">
+        <rect width="124" height="52" rx="6" fill="#1b202b" stroke="#364154"/>
+        <ellipse cx="18" cy="20" rx="8" ry="3.5" fill="none" stroke="#64b5f6" stroke-width="1.2"/>
+        <ellipse cx="18" cy="20" rx="8" ry="3.5" fill="none" stroke="#64b5f6" stroke-width="1.2" transform="rotate(60 18 20)"/>
+        <circle cx="18" cy="20" r="1.8" fill="#64b5f6"/>
+        <text x="33" y="24" class="chip-lbl">React / Vue</text>
+        <text x="10" y="42" class="chip-sub">INTERFACES</text>
       </g>
-      <!-- 5. React / Vue -->
-      <g transform="translate(552, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#4ade80" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">React / Vue</text>
-        <text x="116" y="23" text-anchor="end" class="pct">82%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="85" height="4" rx="2" fill="#4ade80"/>
+      <g transform="translate(532, 0)">
+        <rect width="124" height="52" rx="6" fill="#1b202b" stroke="#364154"/>
+        <polygon points="18,12 26,26 10,26" fill="none" stroke="#64b5f6" stroke-width="1.4" stroke-linejoin="round"/>
+        <text x="33" y="24" class="chip-lbl">SVG / Canvas</text>
+        <text x="10" y="42" class="chip-sub">SPRITES · 2D</text>
       </g>
-      <!-- 6. Add-ons -->
-      <g transform="translate(690, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#f472b6" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">Add-ons</text>
-        <text x="116" y="23" text-anchor="end" class="pct">90%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="94" height="4" rx="2" fill="#f472b6"/>
+      <g transform="translate(665, 0)">
+        <rect width="124" height="52" rx="6" fill="#1b202b" stroke="#364154"/>
+        <rect x="10" y="13" width="16" height="14" rx="3" fill="none" stroke="#ff6b35" stroke-width="1.4"/>
+        <line x1="10" y1="18" x2="26" y2="18" stroke="#ff6b35" stroke-width="1.2"/>
+        <text x="33" y="24" class="chip-lbl">Add-ons</text>
+        <text x="10" y="42" class="chip-sub">FIREFOX · CHROME</text>
       </g>
     </g>
   </g>
 
-  <!-- ================= 3. BACKEND, SISTEMAS & DEVOPS ================= -->
-  <g transform="translate(42, 320)">
-    <circle cx="5" cy="10" r="3.5" fill="#34d399" filter="url(#glow)"/>
-    <text x="16" y="14" class="cat">Backend, Sistemas &amp; DevOps</text>
+  <!-- ================= RACK 03: SYS_OPS (MINT) ================= -->
+  <g transform="translate(34, 342)">
+    <rect width="832" height="98" rx="8" fill="#151922" stroke="#313b4d" stroke-width="1.2"/>
+    <circle cx="11" cy="11" r="2.2" fill="#4b5563"/><circle cx="821" cy="11" r="2.2" fill="#4b5563"/>
+    <circle cx="11" cy="87" r="2.2" fill="#4b5563"/><circle cx="821" cy="87" r="2.2" fill="#4b5563"/>
+    <rect x="22" y="10" width="234" height="20" rx="3" fill="#112219" stroke="#4ade80" stroke-opacity="0.5"/>
+    <text x="32" y="24" class="rack-id" fill="#4ade80">03 // SYSTEMS, DATA &amp; OPS</text>
 
-    <g transform="translate(0, 28)">
-      <!-- 1. Node.js -->
+    <g transform="translate(22, 36)">
       <g transform="translate(0, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#22c55e" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">Node.js</text>
-        <text x="116" y="23" text-anchor="end" class="pct">86%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="89" height="4" rx="2" fill="#22c55e"/>
+        <rect width="124" height="50" rx="6" fill="#1b202b" stroke="#364154"/>
+        <polygon points="18,11 25,15 25,23 18,27 11,23 11,15" fill="none" stroke="#4ade80" stroke-width="1.4"/>
+        <text x="33" y="23" class="chip-lbl">Node.js</text>
+        <text x="10" y="40" class="chip-sub">APIS · RUNTIME</text>
       </g>
-      <!-- 2. Rust -->
-      <g transform="translate(138, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#f97316" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">Rust</text>
-        <text x="116" y="23" text-anchor="end" class="pct">68%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="71" height="4" rx="2" fill="#f97316"/>
+      <g transform="translate(133, 0)">
+        <rect width="124" height="50" rx="6" fill="#1b202b" stroke="#364154"/>
+        <circle cx="18" cy="19" r="6" fill="none" stroke="#ff6b35" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <circle cx="18" cy="19" r="2" fill="#ff6b35"/>
+        <text x="33" y="23" class="chip-lbl">Rust</text>
+        <text x="10" y="40" class="chip-sub">CLI · TOOLS</text>
       </g>
-      <!-- 3. MySQL -->
-      <g transform="translate(276, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#0ea5e9" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">MySQL</text>
-        <text x="116" y="23" text-anchor="end" class="pct">78%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="81" height="4" rx="2" fill="#0ea5e9"/>
+      <g transform="translate(266, 0)">
+        <rect width="124" height="50" rx="6" fill="#1b202b" stroke="#364154"/>
+        <ellipse cx="18" cy="14" rx="7" ry="2.5" fill="none" stroke="#4ade80" stroke-width="1.3"/>
+        <path d="M 11 14 V 24 C 11 26 25 26 25 24 V 14" fill="none" stroke="#4ade80" stroke-width="1.3"/>
+        <text x="33" y="23" class="chip-lbl">SQL / Data</text>
+        <text x="10" y="40" class="chip-sub">MYSQL · STORAGE</text>
       </g>
-      <!-- 4. Git & GitHub -->
-      <g transform="translate(414, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#ef4444" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">Git / GitHub</text>
-        <text x="116" y="23" text-anchor="end" class="pct">94%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="98" height="4" rx="2" fill="#ef4444"/>
+      <g transform="translate(399, 0)">
+        <rect width="124" height="50" rx="6" fill="#1b202b" stroke="#364154"/>
+        <circle cx="14" cy="14" r="2.2" fill="#4ade80"/><circle cx="14" cy="24" r="2.2" fill="#4ade80"/><circle cx="23" cy="18" r="2.2" fill="#f5b700"/>
+        <path d="M 14 16 V 22 M 14 21 Q 18 21 21 19" fill="none" stroke="#4ade80" stroke-width="1.3"/>
+        <text x="33" y="23" class="chip-lbl">Git / GitHub</text>
+        <text x="10" y="40" class="chip-sub">250+ REPOS</text>
       </g>
-      <!-- 5. Actions CI/CD -->
-      <g transform="translate(552, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#38bdf8" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">Actions</text>
-        <text x="116" y="23" text-anchor="end" class="pct">85%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="88" height="4" rx="2" fill="#38bdf8"/>
+      <g transform="translate(532, 0)">
+        <rect width="124" height="50" rx="6" fill="#1b202b" stroke="#364154"/>
+        <polygon points="12,13 24,19 12,25" fill="none" stroke="#4ade80" stroke-width="1.4" stroke-linejoin="round"/>
+        <text x="33" y="23" class="chip-lbl">Actions CI</text>
+        <text x="10" y="40" class="chip-sub">AUTOMATIONS</text>
       </g>
-      <!-- 6. Linux & IDE -->
-      <g transform="translate(690, 0)">
-        <rect width="128" height="54" rx="9" fill="#0a0b12" stroke="#232536" stroke-width="1"/>
-        <circle cx="16" cy="20" r="4" fill="#fbbf24" filter="url(#glow)"/>
-        <text x="27" y="24" class="lbl">Linux / IDE</text>
-        <text x="116" y="23" text-anchor="end" class="pct">88%</text>
-        <rect x="12" y="37" width="104" height="4" rx="2" fill="#181824"/>
-        <rect x="12" y="37" width="91" height="4" rx="2" fill="#fbbf24"/>
+      <g transform="translate(665, 0)">
+        <rect width="124" height="50" rx="6" fill="#1b202b" stroke="#364154"/>
+        <text x="10" y="23" font-family="monospace" font-size="11" font-weight="900" fill="#f5b700">&gt;_</text>
+        <text x="33" y="23" class="chip-lbl">Linux / IDE</text>
+        <text x="10" y="40" class="chip-sub">TYPST · C++</text>
       </g>
     </g>
   </g>
-
-  <!-- Subtle bottom bar -->
-  <text x="42" y="446" class="tag">EXTENSIONES EN FIREFOX ADD-ONS · INTEGRACIONES MCP · APPS EN PRODUCCIÓN</text>
-  <text x="858" y="446" text-anchor="end" class="tag">+ C++ · TYPST · SVG</text>
 </svg>

@@ -6,9 +6,9 @@
 <img src="CARD/typing.svg" width="720" alt="Terminal dinámica"/>
 <br/><br/>
 
-<a href="https://github.com/HectorDanielAyarachiFuentes?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositorios-09090b?style=for-the-badge&logo=github&logoColor=38bdf8" alt="GitHub Repositorios"/></a>&nbsp;
-<a href="https://codepen.io/HectorDanielAyarachiFuentes"><img src="https://img.shields.io/badge/CodePen-Proyectos-09090b?style=for-the-badge&logo=codepen&logoColor=a855f7" alt="CodePen"/></a>&nbsp;
-<a href="mailto:mp4o@hotmail.com"><img src="https://img.shields.io/badge/Email-mp4o%40hotmail.com-09090b?style=for-the-badge&logo=maildotru&logoColor=ec4899" alt="Contacto por Email"/></a>
+<a href="https://github.com/HectorDanielAyarachiFuentes?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositorios-131720?style=for-the-badge&logo=github&logoColor=64b5f6" alt="GitHub Repositorios"/></a>&nbsp;
+<a href="https://codepen.io/HectorDanielAyarachiFuentes"><img src="https://img.shields.io/badge/CodePen-Proyectos-131720?style=for-the-badge&logo=codepen&logoColor=ff6b35" alt="CodePen"/></a>&nbsp;
+<a href="mailto:mp4o@hotmail.com"><img src="https://img.shields.io/badge/Email-mp4o%40hotmail.com-131720?style=for-the-badge&logo=maildotru&logoColor=4ade80" alt="Contacto por Email"/></a>
 
 <br/><br/>
 
@@ -51,8 +51,8 @@ const Developer = {
   <blockquote>
     Integración completa entre Google NotebookLM y Antigravity IDE mediante el protocolo MCP (Model Context Protocol), con soporte para Deep Research automatizado, consulta de cuadernos y generación de entregables.<br/><br/>
     <b>Stack:</b> <code>Python</code> · <code>TypeScript</code> · <code>MCP Protocol</code> · <code>AI Agents</code><br/><br/>
-    <a href="https://github.com/HectorDanielAyarachiFuentes/Notebook-LM-Antigravity"><img src="https://img.shields.io/badge/Repo_Python-09090b?style=flat-square&logo=github&logoColor=60a5fa" alt="Repo Python"/></a>&nbsp;
-    <a href="https://github.com/HectorDanielAyarachiFuentes/notebooklm-research-mcp"><img src="https://img.shields.io/badge/Suite_TypeScript-09090b?style=flat-square&logo=typescript&logoColor=38bdf8" alt="Suite TypeScript"/></a>
+    <a href="https://github.com/HectorDanielAyarachiFuentes/Notebook-LM-Antigravity"><img src="https://img.shields.io/badge/Repo_Python-131720?style=flat-square&logo=github&logoColor=ff6b35" alt="Repo Python"/></a>&nbsp;
+    <a href="https://github.com/HectorDanielAyarachiFuentes/notebooklm-research-mcp"><img src="https://img.shields.io/badge/Suite_TypeScript-131720?style=flat-square&logo=typescript&logoColor=64b5f6" alt="Suite TypeScript"/></a>
   </blockquote>
 </details>
 
@@ -62,8 +62,8 @@ const Developer = {
   <blockquote>
     Aplicación web inteligente para conversar con documentos PDF, resumir contenido técnico y extraer respuestas contextuales en tiempo real.<br/><br/>
     <b>Stack:</b> <code>JavaScript</code> · <code>AI / LLM</code> · <code>Web App</code><br/><br/>
-    <a href="https://github.com/HectorDanielAyarachiFuentes/AI-PDF"><img src="https://img.shields.io/badge/Ver_Repositorio-09090b?style=flat-square&logo=github&logoColor=a855f7" alt="Ver Repositorio AI-PDF"/></a>&nbsp;
-    <a href="https://ai-pdf-ds3u.onrender.com/"><img src="https://img.shields.io/badge/Demo_en_Vivo-09090b?style=flat-square&logo=vercel&logoColor=34d399" alt="Demo AI-PDF"/></a>
+    <a href="https://github.com/HectorDanielAyarachiFuentes/AI-PDF"><img src="https://img.shields.io/badge/Ver_Repositorio-131720?style=flat-square&logo=github&logoColor=64b5f6" alt="Ver Repositorio AI-PDF"/></a>&nbsp;
+    <a href="https://ai-pdf-ds3u.onrender.com/"><img src="https://img.shields.io/badge/Demo_en_Vivo-131720?style=flat-square&logo=vercel&logoColor=4ade80" alt="Demo AI-PDF"/></a>
   </blockquote>
 </details>
 
@@ -73,8 +73,8 @@ const Developer = {
   <blockquote>
     Centro de comando interactivo con notas sticky, modo oscuro, widgets dinámicos y organización visual para sesiones de desarrollo.<br/><br/>
     <b>Stack:</b> <code>HTML5</code> · <code>CSS3</code> · <code>JavaScript</code> · <code>SVG</code><br/><br/>
-    <a href="https://github.com/HectorDanielAyarachiFuentes/Sticky-Notes-v2"><img src="https://img.shields.io/badge/Ver_Repositorio-09090b?style=flat-square&logo=github&logoColor=facc15" alt="Ver Repositorio Sticky Notes"/></a>&nbsp;
-    <a href="https://hectordanielayarachifuentes.github.io/Sticky-Notes-v2/"><img src="https://img.shields.io/badge/Demo_en_Vivo-09090b?style=flat-square&logo=githubpages&logoColor=38bdf8" alt="Demo Sticky Notes"/></a>
+    <a href="https://github.com/HectorDanielAyarachiFuentes/Sticky-Notes-v2"><img src="https://img.shields.io/badge/Ver_Repositorio-131720?style=flat-square&logo=github&logoColor=f5b700" alt="Ver Repositorio Sticky Notes"/></a>&nbsp;
+    <a href="https://hectordanielayarachifuentes.github.io/Sticky-Notes-v2/"><img src="https://img.shields.io/badge/Demo_en_Vivo-131720?style=flat-square&logo=githubpages&logoColor=64b5f6" alt="Demo Sticky Notes"/></a>
   </blockquote>
 </details>
 
@@ -84,8 +84,8 @@ const Developer = {
   <blockquote>
     Complementos publicados para Firefox y Chrome, incluyendo un asistente inteligente de dictado y lectura en voz alta (TTS) y un gestor avanzado de descargas.<br/><br/>
     <b>Stack:</b> <code>JavaScript</code> · <code>WebExtensions</code> · <code>Web Speech API</code><br/><br/>
-    <a href="https://github.com/HectorDanielAyarachiFuentes/Asistente-de-Voz-Inteligente-Dictado-y-Lector-Chrome-Addon"><img src="https://img.shields.io/badge/Asistente_de_Voz-09090b?style=flat-square&logo=googlechrome&logoColor=ec4899" alt="Asistente de Voz"/></a>&nbsp;
-    <a href="https://addons.mozilla.org/es-ES/firefox/addon/gestor-de-descargas/"><img src="https://img.shields.io/badge/Firefox_Add--on-09090b?style=flat-square&logo=firefoxbrowser&logoColor=fb923c" alt="Firefox Add-on"/></a>
+    <a href="https://github.com/HectorDanielAyarachiFuentes/Asistente-de-Voz-Inteligente-Dictado-y-Lector-Chrome-Addon"><img src="https://img.shields.io/badge/Asistente_de_Voz-131720?style=flat-square&logo=googlechrome&logoColor=4ade80" alt="Asistente de Voz"/></a>&nbsp;
+    <a href="https://addons.mozilla.org/es-ES/firefox/addon/gestor-de-descargas/"><img src="https://img.shields.io/badge/Firefox_Add--on-131720?style=flat-square&logo=firefoxbrowser&logoColor=ff6b35" alt="Firefox Add-on"/></a>
   </blockquote>
 </details>
 
@@ -151,13 +151,13 @@ Si tienes un proyecto interesante o simplemente quieres conectar, la terminal si
 
 <br/>
 
-<a href="https://github.com/HectorDanielAyarachiFuentes"><img src="https://img.shields.io/badge/Seguir_en_GitHub-09090b?style=for-the-badge&logo=github&logoColor=38bdf8" alt="Seguir en GitHub"/></a>&nbsp;
-<a href="https://codepen.io/HectorDanielAyarachiFuentes"><img src="https://img.shields.io/badge/Seguir_en_CodePen-09090b?style=for-the-badge&logo=codepen&logoColor=a855f7" alt="Seguir en CodePen"/></a>&nbsp;
-<a href="mailto:mp4o@hotmail.com"><img src="https://img.shields.io/badge/Enviar_Mail-09090b?style=for-the-badge&logo=maildotru&logoColor=ec4899" alt="Enviar Mail"/></a>
+<a href="https://github.com/HectorDanielAyarachiFuentes"><img src="https://img.shields.io/badge/Seguir_en_GitHub-131720?style=for-the-badge&logo=github&logoColor=64b5f6" alt="Seguir en GitHub"/></a>&nbsp;
+<a href="https://codepen.io/HectorDanielAyarachiFuentes"><img src="https://img.shields.io/badge/Seguir_en_CodePen-131720?style=for-the-badge&logo=codepen&logoColor=ff6b35" alt="Seguir en CodePen"/></a>&nbsp;
+<a href="mailto:mp4o@hotmail.com"><img src="https://img.shields.io/badge/Enviar_Mail-131720?style=for-the-badge&logo=maildotru&logoColor=4ade80" alt="Enviar Mail"/></a>
 
 <br/><br/>
 
-![Visits](https://komarev.com/ghpvc/?username=HectorDanielAyarachiFuentes&label=Traffic_Logs&color=8b5cf6&style=for-the-badge)
+![Visits](https://komarev.com/ghpvc/?username=HectorDanielAyarachiFuentes&label=Traffic_Logs&color=ff6b35&style=for-the-badge)
 
 <br/>
 

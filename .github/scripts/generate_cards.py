@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate dynamic, theme-matched GitHub profile SVG cards for stats, languages, and streaks."""
+"""Generate bespoke tactile-hardware & telemetry SVG cards for stats, languages, and streaks."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ import html
 import json
 import os
 import re
-import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -18,24 +17,24 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 CARD_DIR = ROOT_DIR / "CARD"
 
 LANG_COLORS = {
-    "JavaScript": "#facc15",
+    "JavaScript": "#f5b700",
+    "HTML": "#ff6b35",
+    "Python": "#64b5f6",
+    "Rust": "#fb7185",
     "TypeScript": "#38bdf8",
-    "Python": "#60a5fa",
-    "HTML": "#fb923c",
-    "CSS": "#a855f7",
+    "CSS": "#4ade80",
     "SCSS": "#f472b6",
-    "Rust": "#f97316",
-    "C++": "#ec4899",
     "Typst": "#2dd4bf",
-    "Vue": "#4ade80",
+    "Vue": "#34d399",
     "Jupyter Notebook": "#fbbf24",
     "Java": "#f59e0b",
-    "Shell": "#34d399",
+    "C++": "#e879f9",
+    "Shell": "#a3e635",
 }
 
 
 def http_request(url: str, data: bytes | None = None, headers: dict[str, str] | None = None) -> str:
-    req_headers = {"User-Agent": "profile-card-generator/2.0"}
+    req_headers = {"User-Agent": "profile-card-generator/3.0"}
     if TOKEN:
         req_headers["Authorization"] = f"Bearer {TOKEN}"
     if headers:
@@ -69,10 +68,7 @@ def fetch_contributions_and_streaks(start_year: int = 2023) -> dict:
     for d_str in valid_days:
         dt = datetime.date.fromisoformat(d_str)
         if day_active[d_str]:
-            if prev_dt and (dt - prev_dt).days == 1:
-                running += 1
-            else:
-                running = 1
+            running = (running + 1) if (prev_dt and (dt - prev_dt).days == 1) else 1
             longest_streak = max(longest_streak, running)
         else:
             running = 0
@@ -110,7 +106,6 @@ def fetch_graphql_profile() -> dict | None:
           nodes {
             stargazerCount
             forkCount
-            primaryLanguage { name color }
             languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
               edges {
                 size
@@ -210,8 +205,7 @@ def fetch_rest_profile() -> dict:
     }
 
 
-def compute_rank(stats: dict, contrib: dict) -> tuple[str, float]:
-    """Compute a consistent visual rank label and gauge fill ratio (0..1)."""
+def compute_rank(stats: dict, contrib: dict) -> str:
     score = (
         min(stats["stars"] / 250.0, 1.0) * 0.25
         + min(contrib["year_contributions"] / 2200.0, 1.0) * 0.35
@@ -219,146 +213,128 @@ def compute_rank(stats: dict, contrib: dict) -> tuple[str, float]:
         + min(stats["own_repos"] / 250.0, 1.0) * 0.20
     )
     if score >= 0.85:
-        return "S+", min(0.96, score)
+        return "S+"
     if score >= 0.72:
-        return "S", min(0.92, score)
+        return "S"
     if score >= 0.58:
-        return "A+", min(0.86, score)
-    return "A", max(0.65, score)
+        return "A+"
+    return "A"
+
+
+def allocate_waffle_cells(items: list[tuple[str, float, str]], total_cells: int = 100) -> list[str]:
+    """Distribute 100 LED squares cleanly using the Largest Remainder Method."""
+    if not items:
+        return ["#2a3140"] * total_cells
+    exact = [(item[1] / 100.0) * total_cells for item in items]
+    counts = [int(x) for x in exact]
+    remainder = total_cells - sum(counts)
+    order = sorted(range(len(items)), key=lambda i: -(exact[i] - counts[i]))
+    for i in order[:remainder]:
+        counts[i] += 1
+    cells: list[str] = []
+    for item, cnt in zip(items, counts):
+        cells.extend([item[2]] * cnt)
+    return (cells + ["#2a3140"] * total_cells)[:total_cells]
 
 
 def render_stats_card(stats: dict, contrib: dict) -> str:
-    rank, fill_ratio = compute_rank(stats, contrib)
-    circumference = 2 * 3.14159265 * 42
-    dash_offset = circumference * (1.0 - fill_ratio)
-
-    rows = [
-        ("Stars Totales", f"{stats['stars']:,}", "#38bdf8", "#818cf8", min(1.0, stats["stars"] / 200.0), "star"),
-        (
-            f"Contribuciones ({contrib['current_year']})",
-            f"{contrib['year_contributions']:,}",
-            "#a855f7",
-            "#ec4899",
-            min(1.0, contrib["year_contributions"] / 2200.0),
-            "flame",
-        ),
-        (
-            "Repositorios Propios",
-            f"{stats['own_repos']:,}",
-            "#22d3ee",
-            "#3b82f6",
-            min(1.0, stats["own_repos"] / 300.0),
-            "repo",
-        ),
-        (
-            "Seguidores",
-            f"{stats['followers']:,}",
-            "#34d399",
-            "#22d3ee",
-            min(1.0, stats["followers"] / 2500.0),
-            "users",
-        ),
+    """Flight-deck instrument cluster with 4 recessed digital counters + rotating radar scope."""
+    rank = compute_rank(stats, contrib)
+    tiles = [
+        ("STARS", f"{stats['stars']:,}", "#ff6b35", "totales"),
+        (f"COMMITS {contrib['current_year']}", f"{contrib['year_contributions']:,}", "#4ade80", "contribuciones"),
+        ("REPOSITORIOS", f"{stats['own_repos']:,}", "#64b5f6", f"{stats['public_repos']} públicos"),
+        ("SEGUIDORES", f"{stats['followers']:,}", "#f5b700", "comunidad"),
     ]
 
-    icons = {
-        "star": '<path d="M6 1.2l1.45 2.95 3.25.47-2.35 2.29.55 3.24L6 8.62l-2.9 1.53.55-3.24L1.3 4.62l3.25-.47z" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-linejoin="round"/>',
-        "flame": '<path d="M6.4 1.2c.2 1.8-.9 2.7-1.6 3.6-.8 1-1.3 1.9-1.3 3.1A2.7 2.7 0 0 0 6.2 10.6a2.7 2.7 0 0 0 2.7-2.7c0-1.6-.9-2.8-1.5-3.6-.4-.6-.8-1.5-1-3.1z" fill="none" stroke="#ec4899" stroke-width="1.2" stroke-linejoin="round"/>',
-        "repo": '<rect x="2" y="1.8" width="8" height="8.4" rx="1.4" fill="none" stroke="#22d3ee" stroke-width="1.2"/><line x1="2" y1="4.4" x2="10" y2="4.4" stroke="#22d3ee" stroke-width="1.1"/>',
-        "users": '<circle cx="4.8" cy="4.2" r="1.7" fill="none" stroke="#34d399" stroke-width="1.2"/><path d="M1.8 10c.3-1.6 1.5-2.4 3-2.4s2.7.8 3 2.4" fill="none" stroke="#34d399" stroke-width="1.2" stroke-linecap="round"/><path d="M8.3 3.2a1.4 1.4 0 0 1 0 2.6M8.9 7.8c1 .2 1.7.9 1.9 2.1" fill="none" stroke="#34d399" stroke-width="1.1" stroke-linecap="round"/>',
-    }
-
-    rows_svg = []
-    for idx, (label, val, c1, c2, ratio, icon_key) in enumerate(rows):
-        y = 66 + idx * 41
-        bar_w = max(24, int(286 * ratio))
-        rows_svg.append(
-            f"""  <g transform="translate(24, {y})">
-    <g transform="translate(0, 1)">{icons[icon_key]}</g>
-    <text x="19" y="10" class="label">{html.escape(label)}</text>
-    <text x="286" y="10" text-anchor="end" class="value">{html.escape(val)}</text>
-    <rect x="0" y="17" width="286" height="5" rx="2.5" fill="#181824"/>
-    <rect x="0" y="17" width="{bar_w}" height="5" rx="2.5" fill="url(#barG{idx})">
-      <animate attributeName="width" from="0" to="{bar_w}" dur="0.9s" fill="freeze"/>
-    </rect>
+    tiles_svg = []
+    for idx, (lbl, val, color, sub) in enumerate(tiles):
+        col = idx % 2
+        row = idx // 2
+        tx = 22 + col * 144
+        ty = 64 + row * 82
+        tiles_svg.append(
+            f"""  <g transform="translate({tx}, {ty})">
+    <rect width="134" height="72" rx="6" fill="#0b0e14" stroke="#2a3342" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="72" rx="2" fill="{color}"/>
+    <text x="14" y="18" class="tile-lbl">{html.escape(lbl)}</text>
+    <text x="14" y="45" class="tile-val" fill="{color}">{html.escape(val)}</text>
+    <text x="14" y="61" class="tile-sub">{html.escape(sub)}</text>
   </g>"""
         )
 
-    bar_defs = "\n".join(
-        f'    <linearGradient id="barG{i}" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="{r[2]}"/><stop offset="100%" stop-color="{r[3]}"/></linearGradient>'
-        for i, r in enumerate(rows)
-    )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" role="img" aria-label="Estadísticas de GitHub de {USERNAME}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240" role="img" aria-label="Panel de telemetría de GitHub">
   <defs>
-    <linearGradient id="bgObsidian" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050507"/>
-      <stop offset="100%" stop-color="#0c0e17"/>
+    <linearGradient id="radarBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0.35"/>
     </linearGradient>
-    <linearGradient id="neonTop" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <pattern id="microGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
+    <pattern id="gridStats" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
     </pattern>
-    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-{bar_defs}
   </defs>
   <style>
-    .hdr {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #f4f4f5; letter-spacing: 0.8px; }}
-    .sub {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; fill: #71717a; }}
-    .label {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 500; fill: #a1a1aa; }}
-    .value {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 12.5px; font-weight: 700; fill: #f4f4f5; }}
-    .rank-lbl {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; fill: #a1a1aa; letter-spacing: 1.8px; }}
-    .rank-val {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 28px; font-weight: 800; fill: #ffffff; }}
-    .rank-sub {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; fill: #8b5cf6; }}
+    .hdr {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 11.5px; font-weight: 700; fill: #f4efe6; letter-spacing: 1px; }}
+    .hdr-sub {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; fill: #9ca3af; }}
+    .tile-lbl {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; font-weight: 700; fill: #9ca3af; letter-spacing: 0.9px; }}
+    .tile-val {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 23px; font-weight: 800; }}
+    .tile-sub {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 10px; fill: #6b7280; }}
+    .rad-lbl {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; font-weight: 700; fill: #4ade80; letter-spacing: 1.5px; }}
+    .rad-val {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 28px; font-weight: 900; fill: #f4efe6; }}
   </style>
 
-  <rect width="500" height="240" rx="14" fill="url(#bgObsidian)"/>
-  <rect width="500" height="240" rx="14" fill="url(#microGrid)"/>
-  <rect x="0.5" y="0.5" width="499" height="239" rx="14" fill="none" stroke="#27272a" stroke-width="1"/>
-  <rect x="24" y="0" width="452" height="2.2" rx="1.1" fill="url(#neonTop)"/>
-
-  <!-- Ambient radial glow -->
-  <circle cx="410" cy="135" r="78" fill="#8b5cf6" opacity="0.08" filter="url(#neonGlow)"/>
+  <!-- Housing -->
+  <rect width="500" height="240" rx="10" fill="#131720"/>
+  <rect width="500" height="240" rx="10" fill="url(#gridStats)"/>
+  <rect x="1" y="1" width="498" height="238" rx="10" fill="none" stroke="#2f3848" stroke-width="1.4"/>
+  <!-- Corner Screws -->
+  <circle cx="10" cy="10" r="2.2" fill="#4b5563"/><circle cx="490" cy="10" r="2.2" fill="#4b5563"/>
+  <circle cx="10" cy="230" r="2.2" fill="#4b5563"/><circle cx="490" cy="230" r="2.2" fill="#4b5563"/>
 
   <!-- Header -->
-  <circle cx="29" cy="30" r="4" fill="#34d399">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  <rect x="22" y="18" width="456" height="32" rx="4" fill="#191f2b" stroke="#2c3546"/>
+  <circle cx="36" cy="34" r="3.5" fill="#4ade80">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="41" y="34" class="hdr">TELEMETRÍA GITHUB</text>
-  <text x="476" y="34" text-anchor="end" class="sub">{stats['public_repos']} públicos · {stats['forks']} forks</text>
-  <line x1="24" y1="48" x2="476" y2="48" stroke="#1f202c" stroke-width="1"/>
+  <text x="48" y="38" class="hdr">FLIGHT_DECK // TELEMETRY</text>
+  <text x="466" y="38" text-anchor="end" class="hdr-sub">{stats['forks']} forks · LIVE</text>
 
-{chr(10).join(rows_svg)}
+{chr(10).join(tiles_svg)}
 
-  <!-- Animated Dual-Ring Rank Gauge -->
-  <g transform="translate(410, 140)">
-    <rect x="-64" y="-76" width="128" height="152" rx="12" fill="#090910" stroke="#1e2030" stroke-width="1"/>
-    <circle cx="0" cy="-6" r="49" fill="none" stroke="#3b82f6" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="4 5">
-      <animateTransform attributeName="transform" type="rotate" from="0 0 -6" to="360 0 -6" dur="18s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="0" cy="-6" r="42" fill="none" stroke="#181824" stroke-width="6"/>
-    <circle cx="0" cy="-6" r="42" fill="none" stroke="url(#ringGrad)" stroke-width="6" stroke-linecap="round"
-            stroke-dasharray="{circumference:.1f}" stroke-dashoffset="{dash_offset:.1f}" transform="rotate(-90 0 -6)" filter="url(#neonGlow)"/>
-    <text x="0" y="-21" text-anchor="middle" class="rank-lbl">RANK</text>
-    <text x="0" y="9" text-anchor="middle" class="rank-val" filter="url(#neonGlow)">{rank}</text>
-    <text x="0" y="57" text-anchor="middle" class="rank-sub">LIVE METRICS</text>
+  <!-- Animated Radar Scope -->
+  <g transform="translate(396, 141)">
+    <rect x="-82" y="-77" width="164" height="154" rx="8" fill="#09100e" stroke="#23362c" stroke-width="1.2"/>
+    <circle cx="0" cy="-6" r="54" fill="#0c1a14" stroke="#1e3d2d" stroke-width="1.2"/>
+    <circle cx="0" cy="-6" r="38" fill="none" stroke="#1e3d2d" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="0" cy="-6" r="22" fill="none" stroke="#1e3d2d" stroke-width="1"/>
+    <line x1="-54" y1="-6" x2="54" y2="-6" stroke="#1a3427" stroke-width="1"/>
+    <line x1="0" y1="-60" x2="0" y2="48" stroke="#1a3427" stroke-width="1"/>
+
+    <!-- Rotating Radar Sweep Wedge -->
+    <g transform="translate(0, -6)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="5.5s" repeatCount="indefinite"/>
+        <path d="M 0 0 L 0 -54 A 54 54 0 0 1 46 -28 Z" fill="url(#radarBeam)"/>
+        <line x1="0" y1="0" x2="0" y2="-54" stroke="#4ade80" stroke-width="1.5" stroke-opacity="0.85"/>
+      </g>
+    </g>
+
+    <!-- Radar Blips -->
+    <circle cx="-26" cy="-24" r="2.5" fill="#ff6b35"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.7s" repeatCount="indefinite"/></circle>
+    <circle cx="30" cy="14" r="2.2" fill="#f5b700"><animate attributeName="opacity" values="0.2;1;0.2" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="18" cy="-34" r="2" fill="#64b5f6"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/></circle>
+
+    <!-- Center Rank Readout -->
+    <circle cx="0" cy="-6" r="20" fill="#0b1310" stroke="#4ade80" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="0" y="2" text-anchor="middle" class="rad-val">{rank}</text>
+    <text x="0" y="65" text-anchor="middle" class="rad-lbl">RANK // SECTOR NQN</text>
   </g>
 </svg>
 """
 
 
 def render_langs_card(stats: dict) -> str:
+    """10x10 LED Waffle Matrix (100 squares) + crisp hardware legend."""
     weights = dict(stats["lang_weights"])
     total = sum(weights.values()) or 1
     sorted_langs = sorted(weights.items(), key=lambda x: -x[1])
@@ -371,177 +347,157 @@ def render_langs_card(stats: dict) -> str:
         pct = (val / total) * 100.0
         color = LANG_COLORS.get(name) or stats["lang_colors"].get(name) or "#94a3b8"
         items.append((name, pct, color))
-
     if others_val > 0:
         items.append(("Otros", (others_val / total) * 100.0, "#64748b"))
 
-    # Stacked bar segments inside clipped pill (width 332)
-    bar_x = 0.0
-    bar_w_total = 332.0
-    segments = []
-    for name, pct, color in items:
-        seg_w = max(4.0, bar_w_total * (pct / 100.0))
-        segments.append(f'      <rect x="{bar_x:.1f}" y="0" width="{seg_w + 1:.1f}" height="10" fill="{color}"/>')
-        bar_x += seg_w
+    cells = allocate_waffle_cells(items, 100)
+    grid_rects = []
+    # 10x10 matrix on the left (10*13 = 130x130)
+    for idx, color in enumerate(cells):
+        r = idx // 10
+        c = idx % 10
+        cx = c * 14
+        cy = r * 14
+        grid_rects.append(f'    <rect x="{cx}" y="{cy}" width="11" height="11" rx="2.2" fill="{color}"/>')
 
-    rows_svg = []
+    legend_rows = []
     for idx, (name, pct, color) in enumerate(items[:6]):
-        y = 88 + idx * 23
-        mini_w = max(8, int(115 * (pct / 100.0)))
-        rows_svg.append(
-            f"""  <g transform="translate(24, {y})">
-    <circle cx="5" cy="7" r="4" fill="{color}" filter="url(#langGlow)"/>
-    <text x="17" y="11" class="lang-name">{html.escape(name)}</text>
-    <rect x="150" y="5" width="115" height="4" rx="2" fill="#181824"/>
-    <rect x="150" y="5" width="{mini_w}" height="4" rx="2" fill="{color}" opacity="0.9"/>
-    <text x="332" y="11" text-anchor="end" class="lang-pct" fill="{color}">{pct:.1f}%</text>
+        y = 70 + idx * 24
+        legend_rows.append(
+            f"""  <g transform="translate(184, {y})">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="{color}"/>
+    <text x="16" y="11" class="leg-name">{html.escape(name)}</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="{color}">{pct:.1f}%</text>
   </g>"""
         )
 
-    mode_label = "por código" if stats["lang_mode"] == "bytes" else f"{stats['own_repos']} repos"
+    mode_label = "BYTES REALES" if stats["lang_mode"] == "bytes" else f"{stats['own_repos']} REPOS"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" role="img" aria-label="Lenguajes más usados por {USERNAME}">
-  <defs>
-    <linearGradient id="bgLang" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050507"/>
-      <stop offset="100%" stop-color="#0c0e17"/>
-    </linearGradient>
-    <linearGradient id="neonTopL" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <pattern id="microGridL" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
-    </pattern>
-    <clipPath id="pillClip">
-      <rect x="0" y="0" width="332" height="10" rx="5"/>
-    </clipPath>
-    <filter id="langGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="380" height="240" viewBox="0 0 380 240" role="img" aria-label="Matriz de lenguajes de {USERNAME}">
   <style>
-    .hdr {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; fill: #f4f4f5; letter-spacing: 0.8px; }}
-    .sub {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; fill: #71717a; }}
-    .lang-name {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 12px; font-weight: 500; fill: #e4e4e7; }}
-    .lang-pct {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 11.5px; font-weight: 700; }}
+    .hdr {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 11.5px; font-weight: 700; fill: #f4efe6; letter-spacing: 0.8px; }}
+    .hdr-sub {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 8.5px; font-weight: 700; fill: #ff6b35; }}
+    .leg-name {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11.5px; font-weight: 700; fill: #e5e0d8; }}
+    .leg-pct {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; font-weight: 700; }}
+    .foot {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 8.5px; fill: #6b7280; }}
   </style>
 
-  <rect width="380" height="240" rx="14" fill="url(#bgLang)"/>
-  <rect width="380" height="240" rx="14" fill="url(#microGridL)"/>
-  <rect x="0.5" y="0.5" width="379" height="239" rx="14" fill="none" stroke="#27272a" stroke-width="1"/>
-  <rect x="24" y="0" width="332" height="2.2" rx="1.1" fill="url(#neonTopL)"/>
+  <rect width="380" height="240" rx="10" fill="#131720"/>
+  <rect x="1" y="1" width="378" height="238" rx="10" fill="none" stroke="#2f3848" stroke-width="1.4"/>
+  <circle cx="10" cy="10" r="2.2" fill="#4b5563"/><circle cx="370" cy="10" r="2.2" fill="#4b5563"/>
+  <circle cx="10" cy="230" r="2.2" fill="#4b5563"/><circle cx="370" cy="230" r="2.2" fill="#4b5563"/>
 
   <!-- Header -->
-  <circle cx="29" cy="30" r="4" fill="#a855f7">
-    <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/>
-  </circle>
-  <text x="41" y="34" class="hdr">TOP LENGUAJES</text>
-  <text x="356" y="34" text-anchor="end" class="sub">{html.escape(mode_label)}</text>
-  <line x1="24" y1="48" x2="356" y2="48" stroke="#1f202c" stroke-width="1"/>
+  <rect x="20" y="18" width="340" height="32" rx="4" fill="#191f2b" stroke="#2c3546"/>
+  <rect x="30" y="27" width="5" height="14" rx="1" fill="#f5b700"/>
+  <text x="43" y="38" class="hdr">CODE_MATRIX // 10×10</text>
+  <text x="348" y="38" text-anchor="end" class="hdr-sub">{html.escape(mode_label)}</text>
 
-  <!-- Stacked progress bar -->
-  <g transform="translate(24, 62)">
-    <rect width="332" height="10" rx="5" fill="#181824"/>
-    <g clip-path="url(#pillClip)">
-{chr(10).join(segments)}
-    </g>
+  <!-- 10x10 LED Waffle Display -->
+  <rect x="20" y="64" width="151" height="151" rx="8" fill="#0b0e14" stroke="#2a3342"/>
+  <g transform="translate(27, 71)">
+{chr(10).join(grid_rects)}
   </g>
 
-{chr(10).join(rows_svg)}
+  <!-- Legend -->
+{chr(10).join(legend_rows)}
+  <text x="270" y="220" text-anchor="middle" class="foot">1 LED = 1% DEL CÓDIGO</text>
 </svg>
 """
 
 
 def render_streak_card(contrib: dict) -> str:
+    """Andean Elevation Profile + 3 Mechanical Split-Flap Counters."""
     years = sorted(contrib["by_year"].items())[-4:]
     max_yr = max((v for _, v in years), default=1) or 1
 
-    year_pills = []
-    start_x = 28
-    slot_w = 212
-    for idx, (yr, cnt) in enumerate(years):
-        px = start_x + idx * slot_w
-        fill_w = max(14, int(116 * (cnt / max_yr)))
+    # Elevation coordinates for the 4 years in chart area (x=420..856, y=38..136)
+    xs = [454, 576, 698, 820]
+    pts = []
+    for x, (yr, cnt) in zip(xs, years):
+        y = 132 - int(74 * (cnt / max_yr))
+        pts.append((x, y, yr, cnt))
+
+    line_d = f"M {pts[0][0]} {pts[0][1]} C {pts[0][0]+48} {pts[0][1]}, {pts[1][0]-48} {pts[1][1]}, {pts[1][0]} {pts[1][1]} C {pts[1][0]+48} {pts[1][1]}, {pts[2][0]-48} {pts[2][1]}, {pts[2][0]} {pts[2][1]} C {pts[2][0]+48} {pts[2][1]}, {pts[3][0]-48} {pts[3][1]}, {pts[3][0]} {pts[3][1]}"
+    area_d = f"{line_d} L {pts[-1][0]} 140 L {pts[0][0]} 140 Z"
+
+    nodes_svg = []
+    for idx, (x, y, yr, cnt) in enumerate(pts):
         is_cur = yr == contrib["current_year"]
-        color = "#ec4899" if is_cur else "#3b82f6"
-        year_pills.append(
-            f"""  <g transform="translate({px}, 136)">
-    <text x="0" y="9" class="yr-lbl">{yr}</text>
-    <rect x="36" y="2" width="116" height="6" rx="3" fill="#181824"/>
-    <rect x="36" y="2" width="{fill_w}" height="6" rx="3" fill="{color}" opacity="0.9"/>
-    <text x="196" y="9" text-anchor="end" class="yr-cnt">{cnt:,}</text>
-  </g>"""
+        col = "#ff6b35" if is_cur else "#64b5f6"
+        nodes_svg.append(
+            f"""    <line x1="{x}" y1="{y}" x2="{x}" y2="140" stroke="{col}" stroke-opacity="0.28" stroke-dasharray="2 3"/>
+    <circle cx="{x}" cy="{y}" r="4.5" fill="#0b0e14" stroke="{col}" stroke-width="2.2"/>
+    <text x="{x}" y="{y - 10}" text-anchor="middle" class="el-val" fill="{col}">{cnt:,}</text>
+    <text x="{x}" y="156" text-anchor="middle" class="el-yr">{yr}</text>"""
         )
 
     cur_days = contrib["current_streak"]
-    cur_unit = "día consecutivo" if cur_days == 1 else "días consecutivos"
+    cur_unit = "día" if cur_days == 1 else "días"
     long_days = contrib["longest_streak"]
-    long_unit = "día consecutivo" if long_days == 1 else "días consecutivos"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="165" viewBox="0 0 900 165" role="img" aria-label="Racha y actividad histórica de {USERNAME}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-label="Perfil de elevación y rachas de {USERNAME}">
   <defs>
-    <linearGradient id="bgStreak" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050507"/>
-      <stop offset="100%" stop-color="#0c0e17"/>
+    <linearGradient id="elevFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64b5f6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#64b5f6" stop-opacity="0.02"/>
     </linearGradient>
-    <linearGradient id="neonStreak" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
+    <linearGradient id="elevLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64b5f6"/>
+      <stop offset="65%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#ff6b35"/>
     </linearGradient>
-    <pattern id="gridStreak" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
-    </pattern>
-    <filter id="glowS" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <path id="elevPath" d="{line_d}"/>
   </defs>
   <style>
-    .kpi-lbl {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; fill: #71717a; letter-spacing: 1.4px; }}
-    .kpi-val {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 32px; font-weight: 800; }}
-    .kpi-sub {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11px; fill: #a1a1aa; }}
-    .yr-lbl {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; fill: #a1a1aa; font-weight: 600; }}
-    .yr-cnt {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 10.5px; fill: #e4e4e7; font-weight: 700; }}
+    .odo-lbl {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; font-weight: 700; fill: #9ca3af; letter-spacing: 1px; }}
+    .odo-val {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 26px; font-weight: 800; }}
+    .odo-sub {{ font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 10px; fill: #6b7280; }}
+    .sec-hdr {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; font-weight: 700; fill: #9ca3af; letter-spacing: 1.2px; }}
+    .el-val {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; font-weight: 700; }}
+    .el-yr {{ font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; font-weight: 700; fill: #e5e0d8; }}
   </style>
 
-  <rect width="900" height="165" rx="14" fill="url(#bgStreak)"/>
-  <rect width="900" height="165" rx="14" fill="url(#gridStreak)"/>
-  <rect x="0.5" y="0.5" width="899" height="164" rx="14" fill="none" stroke="#27272a" stroke-width="1"/>
-  <rect x="28" y="0" width="844" height="2.2" rx="1.1" fill="url(#neonStreak)"/>
+  <rect width="900" height="180" rx="10" fill="#131720"/>
+  <rect x="1" y="1" width="898" height="178" rx="10" fill="none" stroke="#2f3848" stroke-width="1.4"/>
+  <circle cx="10" cy="10" r="2.2" fill="#4b5563"/><circle cx="890" cy="10" r="2.2" fill="#4b5563"/>
+  <circle cx="10" cy="170" r="2.2" fill="#4b5563"/><circle cx="890" cy="170" r="2.2" fill="#4b5563"/>
 
-  <!-- 3 KPI Cards -->
-  <rect x="24" y="16" width="272" height="96" rx="10" fill="#090910" stroke="#1e2030" stroke-width="1"/>
-  <rect x="314" y="16" width="272" height="96" rx="10" fill="#0b0b14" stroke="#8b5cf6" stroke-opacity="0.45" stroke-width="1"/>
-  <rect x="604" y="16" width="272" height="96" rx="10" fill="#090910" stroke="#1e2030" stroke-width="1"/>
+  <!-- Left 3 Mechanical Odometer Modules -->
+  <g transform="translate(22, 18)">
+    <!-- Total All-Time -->
+    <rect width="368" height="66" rx="7" fill="#0b0e14" stroke="#2a3342"/>
+    <text x="16" y="21" class="odo-lbl">CONTRIBUCIONES ({years[0][0]}–{years[-1][0]})</text>
+    <text x="16" y="51" class="odo-val" fill="#64b5f6">{contrib['total_contributions']:,}</text>
+    <text x="352" y="48" text-anchor="end" class="odo-sub">acumulado histórico</text>
 
-  <!-- Left: All-time Contributions -->
-  <g transform="translate(160, 38)">
-    <text x="0" y="0" text-anchor="middle" class="kpi-lbl">CONTRIBUCIONES TOTALES</text>
-    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#38bdf8" filter="url(#glowS)">{contrib['total_contributions']:,}</text>
-    <text x="0" y="58" text-anchor="middle" class="kpi-sub">Acumulado {years[0][0]} – {years[-1][0]}</text>
+    <!-- Current & Longest Streak split -->
+    <g transform="translate(0, 76)">
+      <rect width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
+      <circle cx="15" cy="17" r="3" fill="#ff6b35"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
+      <text x="25" y="20" class="odo-lbl">RACHA ACTUAL</text>
+      <text x="15" y="50" class="odo-val" fill="#ff6b35">{cur_days} <tspan font-size="13" fill="#9ca3af">{cur_unit}</tspan></text>
+
+      <rect x="189" width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
+      <text x="204" y="20" class="odo-lbl">RÉCORD MÁXIMO</text>
+      <text x="204" y="50" class="odo-val" fill="#4ade80">{long_days} <tspan font-size="13" fill="#9ca3af">días</tspan></text>
+    </g>
   </g>
 
-  <!-- Center: Current Streak -->
-  <g transform="translate(450, 38)">
-    <text x="0" y="0" text-anchor="middle" class="kpi-lbl">RACHA ACTUAL</text>
-    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#fb923c" filter="url(#glowS)">{cur_days}</text>
-    <text x="0" y="58" text-anchor="middle" class="kpi-sub">{cur_unit} · hoy</text>
-  </g>
+  <!-- Right Andean Elevation Activity Profile -->
+  <rect x="406" y="18" width="472" height="144" rx="7" fill="#0b0e14" stroke="#2a3342"/>
+  <text x="422" y="36" class="sec-hdr">ELEVATION_PROFILE // ACTIVIDAD POR AÑO</text>
+  <line x1="422" y1="140" x2="862" y2="140" stroke="#242c3a" stroke-width="1"/>
 
-  <!-- Right: Longest Streak -->
-  <g transform="translate(740, 38)">
-    <text x="0" y="0" text-anchor="middle" class="kpi-lbl">RACHA MÁXIMA</text>
-    <text x="0" y="38" text-anchor="middle" class="kpi-val" fill="#34d399" filter="url(#glowS)">{long_days}</text>
-    <text x="0" y="58" text-anchor="middle" class="kpi-sub">{long_unit} · récord</text>
-  </g>
+  <path d="{area_d}" fill="url(#elevFill)"/>
+  <use href="#elevPath" fill="none" stroke="url(#elevLine)" stroke-width="2.6" stroke-linecap="round"/>
+  <circle r="3.2" fill="#f4efe6">
+    <animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#elevPath"/></animateMotion>
+  </circle>
 
-  <!-- Yearly Timeline Footer -->
-  <line x1="24" y1="124" x2="876" y2="124" stroke="#1f202c" stroke-width="1"/>
-{chr(10).join(year_pills)}
+  <g>
+{chr(10).join(nodes_svg)}
+  </g>
 </svg>
 """
 
@@ -557,7 +513,7 @@ def main() -> None:
     (CARD_DIR / "langs-card.svg").write_text(render_langs_card(stats), encoding="utf-8")
     (CARD_DIR / "streak.svg").write_text(render_streak_card(contrib), encoding="utf-8")
     print(
-        f"Updated SVGs for {USERNAME}: stars={stats['stars']}, own_repos={stats['own_repos']}, "
+        f"Generated cards for {USERNAME}: stars={stats['stars']}, own_repos={stats['own_repos']}, "
         f"followers={stats['followers']}, total_contrib={contrib['total_contributions']}, "
         f"cur_streak={contrib['current_streak']}, max_streak={contrib['longest_streak']}"
     )

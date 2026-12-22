@@ -1,48 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="54" viewBox="0 0 720 54" role="img" aria-label="Frases dinámicas de perfil">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="52" viewBox="0 0 720 52" role="img" aria-label="Display hardware con frases del perfil">
   <defs>
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <clipPath id="typeClip1">
-      <rect x="52" y="10" width="0" height="34">
-        <animate attributeName="width" values="0;630;630;0;0" keyTimes="0;0.14;0.29;0.33;1" dur="18s" repeatCount="indefinite"/>
+    <clipPath id="lcdClip1">
+      <rect x="64" y="10" width="0" height="32">
+        <animate attributeName="width" values="0;614;614;0;0" keyTimes="0;0.14;0.29;0.33;1" dur="18s" repeatCount="indefinite"/>
       </rect>
     </clipPath>
-    <clipPath id="typeClip2">
-      <rect x="52" y="10" width="0" height="34">
-        <animate attributeName="width" values="0;0;630;630;0;0" keyTimes="0;0.34;0.48;0.62;0.66;1" dur="18s" repeatCount="indefinite"/>
+    <clipPath id="lcdClip2">
+      <rect x="64" y="10" width="0" height="32">
+        <animate attributeName="width" values="0;0;614;614;0;0" keyTimes="0;0.34;0.48;0.62;0.66;1" dur="18s" repeatCount="indefinite"/>
       </rect>
     </clipPath>
-    <clipPath id="typeClip3">
-      <rect x="52" y="10" width="0" height="34">
-        <animate attributeName="width" values="0;0;630;630;0" keyTimes="0;0.67;0.81;0.95;1" dur="18s" repeatCount="indefinite"/>
+    <clipPath id="lcdClip3">
+      <rect x="64" y="10" width="0" height="32">
+        <animate attributeName="width" values="0;0;614;614;0" keyTimes="0;0.67;0.81;0.95;1" dur="18s" repeatCount="indefinite"/>
       </rect>
     </clipPath>
   </defs>
   <style>
-    .prompt { font-family: 'Fira Code', ui-monospace, monospace; font-size: 15px; font-weight: 700; fill: #38bdf8; }
-    .phrase { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14.5px; font-weight: 500; }
-    .p1 { fill: #7aa2f7; }
-    .p2 { fill: #bb9af7; }
-    .p3 { fill: #34d399; }
-    .cur { fill: #ec4899; animation: blink 0.9s step-end infinite; }
+    .lcd-txt { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 600; }
+    .c1 { fill: #4ade80; }
+    .c2 { fill: #64b5f6; }
+    .c3 { fill: #f5b700; }
+    .cur { fill: #ff6b35; animation: blink 0.85s step-end infinite; }
     @keyframes blink { 50% { opacity: 0.15; } }
   </style>
 
-  <rect x="2" y="2" width="716" height="50" rx="12" fill="#07080d" stroke="url(#borderGrad)" stroke-opacity="0.55" stroke-width="1.2"/>
-  <text x="22" y="32" class="prompt">$&gt;</text>
+  <!-- Brushed Hardware Housing -->
+  <rect x="1" y="1" width="718" height="50" rx="8" fill="#171b24" stroke="#31394a" stroke-width="1.5"/>
+  <!-- Corner Screws -->
+  <circle cx="9" cy="9" r="2.2" fill="#4b5563"/><circle cx="711" cy="9" r="2.2" fill="#4b5563"/>
+  <circle cx="9" cy="43" r="2.2" fill="#4b5563"/><circle cx="711" cy="43" r="2.2" fill="#4b5563"/>
 
-  <g clip-path="url(#typeClip1)">
-    <text x="54" y="32" class="phrase p1">Construyendo agentes de IA, MCPs y herramientas dev...</text>
-  </g>
-  <g clip-path="url(#typeClip2)">
-    <text x="54" y="32" class="phrase p2">Diseñando software limpio, extensiones y experiencias web</text>
-  </g>
-  <g clip-path="url(#typeClip3)">
-    <text x="54" y="32" class="phrase p3">Neuquén, Patagonia, Argentina · Siempre aprendiendo (2026)</text>
+  <!-- Recessed Phosphor LCD Screen -->
+  <rect x="18" y="8" width="684" height="36" rx="4" fill="#09100d" stroke="#25303b" stroke-width="1.2"/>
+
+  <!-- Animated Equalizer / Signal Bars -->
+  <g transform="translate(28, 17)">
+    <rect x="0" y="8" width="3.5" height="10" rx="1" fill="#4ade80">
+      <animate attributeName="height" values="4;14;6;12;4" dur="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="14;4;12;6;14" dur="1.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="6" y="4" width="3.5" height="14" rx="1" fill="#f5b700">
+      <animate attributeName="height" values="14;5;16;8;14" dur="1.1s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="4;13;2;10;4" dur="1.1s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="12" y="10" width="3.5" height="8" rx="1" fill="#ff6b35">
+      <animate attributeName="height" values="6;15;4;11;6" dur="1.7s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="12;3;14;7;12" dur="1.7s" repeatCount="indefinite"/>
+    </rect>
   </g>
 
-  <rect x="692" y="18" width="8" height="18" rx="2" class="cur"/>
+  <line x1="53" y1="14" x2="53" y2="38" stroke="#1e293b" stroke-width="1"/>
+
+  <g clip-path="url(#lcdClip1)">
+    <text x="66" y="31" class="lcd-txt c1">Construyendo agentes de IA, MCPs y herramientas dev...</text>
+  </g>
+  <g clip-path="url(#lcdClip2)">
+    <text x="66" y="31" class="lcd-txt c2">Diseñando software limpio, extensiones y apps web...</text>
+  </g>
+  <g clip-path="url(#lcdClip3)">
+    <text x="66" y="31" class="lcd-txt c3">Neuquén, Patagonia, Argentina · Siempre creando (2026)</text>
+  </g>
+
+  <rect x="684" y="18" width="8" height="16" rx="1.5" class="cur"/>
 </svg>

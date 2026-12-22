@@ -1,143 +1,235 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280" role="img" aria-label="Banner de Hector Daniel Ayarachi Fuentes">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Hector Daniel Ayarachi Fuentes - Patagonian Dev Workbench">
   <defs>
-    <linearGradient id="bgMain" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050507"/>
-      <stop offset="60%" stop-color="#090b12"/>
-      <stop offset="100%" stop-color="#0d0b16"/>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10131a"/>
+      <stop offset="100%" stop-color="#161a24"/>
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
-      <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="40 40" dur="8s" repeatCount="indefinite"/>
+    <linearGradient id="winSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070b18"/>
+      <stop offset="65%" stop-color="#112244"/>
+      <stop offset="100%" stop-color="#1c3b66"/>
+    </linearGradient>
+    <linearGradient id="deskTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222733"/>
+      <stop offset="100%" stop-color="#171b24"/>
+    </linearGradient>
+    <pattern id="dotMatrix" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#ffffff" fill-opacity="0.06"/>
     </pattern>
-    <linearGradient id="lineGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#ec4899"/>
-    </linearGradient>
-    <linearGradient id="nameSilver" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a1a1aa"/>
-      <stop offset="65%" stop-color="#71717a"/>
-      <stop offset="100%" stop-color="#a855f7"/>
-    </linearGradient>
-    <linearGradient id="chartFade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
-    </linearGradient>
-    <radialGradient id="aurora1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="aurora2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <path id="splinePath" d="M 18 102 C 64 102, 92 56, 138 70 C 184 84, 224 30, 270 44 C 306 54, 326 24, 344 18"/>
+    <clipPath id="winClip">
+      <rect x="554" y="26" width="308" height="164" rx="10"/>
+    </clipPath>
+    <clipPath id="crtClip">
+      <rect x="580" y="122" width="116" height="72" rx="4"/>
+    </clipPath>
+    <clipPath id="mtnWinClip">
+      <path d="M 554 148 Q 595 92 640 124 Q 685 80 738 118 Q 785 78 830 112 L 862 126 L 862 190 L 554 190 Z"/>
+    </clipPath>
   </defs>
 
   <style>
-    .term { font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; fill: #d4d4d8; }
-    .status { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; font-weight: 600; fill: #a1a1aa; letter-spacing: 0.8px; }
-    .name { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 50px; font-weight: 800; fill: #ffffff; letter-spacing: -2px; }
-    .last-name { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 44px; font-weight: 800; fill: url(#nameSilver); letter-spacing: -1.6px; }
-    .subtitle { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11.5px; font-weight: 600; fill: #94a3b8; letter-spacing: 2px; text-transform: uppercase; }
-    .hud-lbl { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; fill: #71717a; letter-spacing: 1px; }
-    .hud-ver { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; fill: #38bdf8; font-weight: 700; }
-    .pill { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 11.5px; font-weight: 600; fill: #e4e4e7; }
+    .coord { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; font-weight: 700; fill: #ff6b35; letter-spacing: 1px; }
+    .online { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9.5px; font-weight: 700; fill: #4ade80; letter-spacing: 1px; }
+    .fname { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 46px; font-weight: 900; fill: #f4efe6; letter-spacing: -1.5px; }
+    .lname { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 38px; font-weight: 800; fill: #64b5f6; letter-spacing: -1.2px; }
+    .role { font-family: 'Fira Code', ui-monospace, monospace; font-size: 11px; font-weight: 700; fill: #f5b700; letter-spacing: 1.6px; }
+    .quote { font-family: Georgia, 'Times New Roman', serif; font-size: 13px; font-style: italic; fill: #9ca3af; }
+    .key { font-family: 'Fira Code', ui-monospace, monospace; font-size: 10px; font-weight: 700; fill: #e5e0d8; }
+    .crt-txt { font-family: 'Fira Code', ui-monospace, monospace; font-size: 8px; fill: #4ade80; }
+    .stamp { font-family: 'Fira Code', ui-monospace, monospace; font-size: 8.5px; fill: #6b7280; letter-spacing: 1.2px; }
   </style>
 
-  <!-- Canvas -->
-  <rect width="900" height="280" rx="16" fill="url(#bgMain)"/>
-  <rect width="900" height="280" rx="16" fill="url(#grid)"/>
-  <circle cx="720" cy="95" r="220" fill="url(#aurora1)">
-    <animate attributeName="r" values="200;240;200" dur="9s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="260" cy="230" r="180" fill="url(#aurora2)">
-    <animate attributeName="r" values="160;200;160" dur="11s" repeatCount="indefinite"/>
-  </circle>
-  <rect x="0.5" y="0.5" width="899" height="279" rx="16" fill="none" stroke="#27272a" stroke-width="1"/>
-  <rect x="28" y="0" width="844" height="2.5" rx="1.25" fill="url(#lineGlow)"/>
+  <!-- Studio Canvas & Blueprint Frame -->
+  <rect width="900" height="300" rx="12" fill="url(#studioBg)"/>
+  <rect width="900" height="300" rx="12" fill="url(#dotMatrix)"/>
+  <rect x="1" y="1" width="898" height="298" rx="12" fill="none" stroke="#2d3545" stroke-width="1.5"/>
 
-  <!-- Top Terminal Bar -->
-  <g transform="translate(46, 32)">
-    <rect width="276" height="30" rx="8" fill="#0d0e15" stroke="#27272a" stroke-width="1"/>
-    <circle cx="16" cy="15" r="4" fill="#ef4444"/>
-    <circle cx="30" cy="15" r="4" fill="#f59e0b"/>
-    <circle cx="44" cy="15" r="4" fill="#10b981"/>
-    <text x="60" y="19" class="term">~ $ ./init_profile.sh --ai</text>
+  <!-- Print Registration Marks -->
+  <g stroke="#4b5563" stroke-width="1">
+    <path d="M 14 24 L 14 14 L 24 14"/>
+    <path d="M 876 14 L 886 14 L 886 24"/>
+    <path d="M 14 276 L 14 286 L 24 286"/>
+    <path d="M 876 286 L 886 286 L 886 276"/>
   </g>
 
-  <!-- Top Right Live Status Pill -->
-  <g transform="translate(656, 32)">
-    <rect width="198" height="30" rx="15" fill="#0d0e15" stroke="#27272a" stroke-width="1"/>
-    <circle cx="18" cy="15" r="4" fill="#34d399" filter="url(#glow)">
-      <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
+  <!-- ================= LEFT EDITORIAL COLUMN ================= -->
+  <!-- Location Coordinates & Active Badge -->
+  <g transform="translate(38, 28)">
+    <rect width="268" height="24" rx="4" fill="#181c26" stroke="#2f3747" stroke-width="1"/>
+    <circle cx="13" cy="12" r="3.2" fill="#ff6b35"/>
+    <text x="24" y="15.5" class="coord">NQN · 38°57'S 68°03'W · AR</text>
+  </g>
+  <g transform="translate(316, 28)">
+    <rect width="90" height="24" rx="4" fill="#122119" stroke="#234730" stroke-width="1"/>
+    <circle cx="14" cy="12" r="3" fill="#4ade80">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
     </circle>
-    <text x="31" y="19" class="status">NEUQUÉN, AR · ACTIVE</text>
+    <text x="24" y="15.5" class="online">ONLINE</text>
   </g>
 
-  <!-- Left Side Typography -->
-  <text x="46" y="130" class="name">Hector Daniel</text>
-  <text x="46" y="180" class="last-name">Ayarachi Fuentes</text>
-  <text x="48" y="216" class="subtitle">Software Developer  •  AI Agents &amp; Web</text>
+  <!-- Name Block -->
+  <text x="38" y="114" class="fname">Hector Daniel</text>
+  <text x="38" y="158" class="lname">Ayarachi Fuentes</text>
 
-  <!-- Bottom Left Subtle Tagline -->
-  <g transform="translate(46, 234)">
-    <rect width="348" height="26" rx="7" fill="#09090f" stroke="#1e2030" stroke-width="1"/>
-    <text x="14" y="17" class="hud-lbl">&gt;_ Construyendo con IA, diseñando para personas</text>
+  <!-- Accent Divider -->
+  <rect x="38" y="174" width="64" height="3" rx="1.5" fill="#ff6b35"/>
+  <rect x="108" y="174" width="24" height="3" rx="1.5" fill="#64b5f6"/>
+  <rect x="138" y="174" width="12" height="3" rx="1.5" fill="#f5b700"/>
+
+  <!-- Role & Quote -->
+  <text x="38" y="198" class="role">SOFTWARE DEVELOPER · AI &amp; WEB BUILDER</text>
+  <text x="38" y="224" class="quote">"El código es poesía escrita en lógica — cada función, un verso."</text>
+
+  <!-- Tactile Mechanical Keycaps -->
+  <g transform="translate(38, 244)">
+    <g transform="translate(0, 0)">
+      <rect x="0" y="3" width="96" height="27" rx="5" fill="#090b10"/>
+      <rect x="0" y="0" width="96" height="27" rx="5" fill="#1e2430" stroke="#3b4559" stroke-width="1"/>
+      <circle cx="13" cy="13.5" r="3" fill="#ff6b35"/>
+      <text x="23" y="17" class="key">AI AGENTS</text>
+    </g>
+    <g transform="translate(106, 0)">
+      <rect x="0" y="3" width="112" height="27" rx="5" fill="#090b10"/>
+      <rect x="0" y="0" width="112" height="27" rx="5" fill="#1e2430" stroke="#3b4559" stroke-width="1"/>
+      <circle cx="13" cy="13.5" r="3" fill="#64b5f6"/>
+      <text x="23" y="17" class="key">MCP PROTOCOL</text>
+    </g>
+    <g transform="translate(228, 0)">
+      <rect x="0" y="3" width="106" height="27" rx="5" fill="#090b10"/>
+      <rect x="0" y="0" width="106" height="27" rx="5" fill="#1e2430" stroke="#3b4559" stroke-width="1"/>
+      <circle cx="13" cy="13.5" r="3" fill="#4ade80"/>
+      <text x="23" y="17" class="key">WEB ADD-ONS</text>
+    </g>
+    <g transform="translate(344, 0)">
+      <rect x="0" y="3" width="94" height="27" rx="5" fill="#090b10"/>
+      <rect x="0" y="0" width="94" height="27" rx="5" fill="#1e2430" stroke="#3b4559" stroke-width="1"/>
+      <circle cx="13" cy="13.5" r="3" fill="#f5b700"/>
+      <text x="23" y="17" class="key">FULL STACK</text>
+    </g>
   </g>
 
-  <!-- Right Side Telemetry Card -->
-  <g transform="translate(490, 82)">
-    <rect width="364" height="134" rx="12" fill="#08090f" fill-opacity="0.92" stroke="#1f2130" stroke-width="1"/>
-    <text x="16" y="22" class="hud-lbl">NEURAL PIPELINE // TELEMETRY</text>
-    <text x="348" y="22" text-anchor="end" class="hud-ver">v2026</text>
+  <!-- ================= RIGHT LIVING WORKBENCH DIORAMA ================= -->
+  <!-- Studio Window Frame -->
+  <rect x="550" y="22" width="316" height="172" rx="12" fill="#232936" stroke="#3b4457" stroke-width="1.5"/>
+  <g clip-path="url(#winClip)">
+    <rect x="554" y="26" width="308" height="164" fill="url(#winSky)"/>
 
-    <!-- Guide lines -->
-    <line x1="16" y1="48" x2="348" y2="48" stroke="#181926" stroke-width="1" stroke-dasharray="3 4"/>
-    <line x1="16" y1="80" x2="348" y2="80" stroke="#181926" stroke-width="1" stroke-dasharray="3 4"/>
-    <line x1="16" y1="112" x2="348" y2="112" stroke="#181926" stroke-width="1"/>
+    <!-- Cruz del Sur & Night Stars -->
+    <circle cx="792" cy="44" r="1.6" fill="#ffffff"><animate attributeName="opacity" values="1;0.4;1" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="792" cy="68" r="2.0" fill="#ffffff"><animate attributeName="opacity" values="1;0.5;1" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="779" cy="56" r="1.5" fill="#ffffff"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="804" cy="56" r="1.8" fill="#ffffff"><animate attributeName="opacity" values="1;0.4;1" dur="2.9s" repeatCount="indefinite"/></circle>
+    <circle cx="600" cy="48" r="1.1" fill="#fde68a"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="645" cy="39" r="1.0" fill="#ffffff"><animate attributeName="opacity" values="0.7;0.2;0.7" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="725" cy="42" r="1.2" fill="#bae6fd"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="2.8s" repeatCount="indefinite"/></circle>
 
-    <!-- Area Fill -->
-    <path d="M 18 102 C 64 102, 92 56, 138 70 C 184 84, 224 30, 270 44 C 306 54, 326 24, 344 18 L 344 106 L 18 106 Z"
-          transform="translate(0, 14)" fill="url(#chartFade)"/>
-    <!-- Spline Line -->
-    <use href="#splinePath" transform="translate(0, 14)" fill="none" stroke="url(#lineGlow)" stroke-width="2.8" filter="url(#glow)"/>
+    <!-- Shooting Star -->
+    <line x1="-20" y1="0" x2="10" y2="10" stroke="#fde68a" stroke-width="1.5" stroke-linecap="round" opacity="0">
+      <animateMotion path="M 560,36 L 760,96" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0;0" keyTimes="0;0.12;0.25;1" dur="6s" repeatCount="indefinite"/>
+    </line>
 
-    <!-- Nodes -->
-    <circle cx="138" cy="84" r="4" fill="#08090f" stroke="#8b5cf6" stroke-width="2"/>
-    <circle cx="270" cy="58" r="4" fill="#08090f" stroke="#d946ef" stroke-width="2"/>
+    <!-- Crescent Moon -->
+    <circle cx="590" cy="54" r="11" fill="#fef08a" opacity="0.9"/>
+    <circle cx="595" cy="51" r="10" fill="#091021"/>
 
-    <!-- Traveling Pulse Dot -->
-    <circle r="3.5" fill="#ffffff" filter="url(#glow)" transform="translate(0, 14)">
-      <animateMotion dur="4.2s" repeatCount="indefinite">
-        <mpath href="#splinePath"/>
-      </animateMotion>
+    <!-- Smooth Patagonian Andes with clipped snow caps -->
+    <path d="M 554 148 Q 595 92 640 124 Q 685 80 738 118 Q 785 78 830 112 L 862 126 L 862 190 L 554 190 Z" fill="#1e3a5f"/>
+    <g clip-path="url(#mtnWinClip)">
+      <ellipse cx="686" cy="96" rx="22" ry="11" fill="#e2e8f0" opacity="0.82"/>
+      <ellipse cx="786" cy="94" rx="22" ry="11" fill="#e2e8f0" opacity="0.82"/>
+    </g>
+    <path d="M 554 162 Q 610 124 670 152 Q 735 118 800 148 L 862 136 L 862 190 L 554 190 Z" fill="#102138"/>
+  </g>
+  <!-- Window Divider Crossbar -->
+  <line x1="708" y1="26" x2="708" y2="190" stroke="#232936" stroke-width="3"/>
+
+  <!-- Workbench Desk Surface -->
+  <path d="M 538 228 L 876 228 L 876 280 Q 876 288 868 288 L 546 288 Q 538 288 538 280 Z" fill="url(#deskTop)" stroke="#333c4d" stroke-width="1.2"/>
+  <rect x="538" y="228" width="338" height="4" fill="#3b4457"/>
+
+  <!-- Retro Terminal Workstation on Desk -->
+  <g>
+    <!-- Stand -->
+    <rect x="614" y="208" width="48" height="20" fill="#2a3140"/>
+    <rect x="600" y="223" width="76" height="6" rx="2" fill="#3c465b"/>
+    <!-- CRT Body -->
+    <rect x="568" y="110" width="140" height="100" rx="10" fill="#2b3344" stroke="#475569" stroke-width="1.5"/>
+    <rect x="577" y="119" width="122" height="78" rx="6" fill="#09120e" stroke="#1e293b" stroke-width="1.5"/>
+    <!-- Scrolling Phosphor Code Lines -->
+    <g clip-path="url(#crtClip)">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-36; 0,0" dur="7s" repeatCount="indefinite"/>
+        <text x="586" y="136" class="crt-txt">&gt; mcp.connect("notebooklm")</text>
+        <text x="586" y="149" class="crt-txt" fill="#64b5f6">  [OK] 250 repos synced</text>
+        <text x="586" y="162" class="crt-txt">&gt; agents.spawn(role="qa")</text>
+        <text x="586" y="175" class="crt-txt" fill="#f5b700">  &gt; Dulce approved PR #42</text>
+        <text x="586" y="188" class="crt-txt">&gt; build --patagonia 2026</text>
+        <text x="586" y="201" class="crt-txt" fill="#ff6b35">  status: SHIPPING</text>
+        <text x="586" y="214" class="crt-txt">&gt; ping --contact user</text>
+      </g>
+    </g>
+    <!-- CRT Power LED & Vent -->
+    <circle cx="690" cy="203" r="2.5" fill="#ff6b35">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
     </circle>
-
-    <!-- Peak Radar Ping -->
-    <circle cx="344" cy="32" r="6" fill="none" stroke="#ec4899" stroke-width="1.5">
-      <animate attributeName="r" values="4;13;4" dur="2.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.9;0;0.9" dur="2.4s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="344" cy="32" r="4.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="582" y1="203" x2="612" y2="203" stroke="#1a202c" stroke-width="2" stroke-dasharray="4 3"/>
   </g>
 
-  <!-- Right Side Pills (aligned 490..854) -->
-  <g transform="translate(490, 230)">
-    <rect x="0" y="0" width="114" height="28" rx="14" fill="#0a0b12" stroke="#27272a" stroke-width="1"/>
-    <circle cx="15" cy="14" r="3.8" fill="#38bdf8" filter="url(#glow)"/>
-    <text x="27" y="18" class="pill">AI &amp; Agents</text>
+  <!-- Keyboard on Desk -->
+  <polygon points="562,248 708,248 716,264 554,264" fill="#1b202b" stroke="#3f495e" stroke-width="1"/>
+  <line x1="566" y1="254" x2="704" y2="254" stroke="#64b5f6" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 3"/>
+  <line x1="562" y1="259" x2="708" y2="259" stroke="#e5e0d8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 3"/>
 
-    <rect x="124" y="0" width="116" height="28" rx="14" fill="#0a0b12" stroke="#27272a" stroke-width="1"/>
-    <circle cx="139" cy="14" r="3.8" fill="#a855f7" filter="url(#glow)"/>
-    <text x="151" y="18" class="pill">MCP &amp; RAG</text>
-
-    <rect x="250" y="0" width="114" height="28" rx="14" fill="#0a0b12" stroke="#27272a" stroke-width="1"/>
-    <circle cx="265" cy="14" r="3.8" fill="#ec4899" filter="url(#glow)"/>
-    <text x="277" y="18" class="pill">Open Source</text>
+  <!-- Steaming Mate Argentino -->
+  <g transform="translate(744, 184)">
+    <!-- Steam wisps -->
+    <path d="M 10 -6 Q 5 -16 12 -24 Q 17 -31 11 -40" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
+      <animate attributeName="opacity" values="0.2;0.65;0.2" dur="3.2s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0,3; 0,-4; 0,3" dur="3.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 20 -8 Q 25 -18 19 -26 Q 15 -34 21 -42" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round" opacity="0.4">
+      <animate attributeName="opacity" values="0.15;0.5;0.15" dur="4s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0,2; 0,-5; 0,2" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <!-- Bombilla -->
+    <line x1="16" y1="14" x2="29" y2="-16" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
+    <ellipse cx="29.5" cy="-17" rx="2.5" ry="1.5" fill="#e2e8f0" transform="rotate(-65 29.5 -17)"/>
+    <!-- Yerba top -->
+    <ellipse cx="14" cy="10" rx="13" ry="4" fill="#3f6212"/>
+    <!-- Mate body -->
+    <path d="M 1 11 C -1 30, 5 44, 14 44 C 23 44, 29 30, 27 11 Z" fill="#9a3412" stroke="#7c2d12" stroke-width="1.2"/>
+    <!-- Silver virola rim -->
+    <rect x="0" y="9" width="28" height="4.5" rx="2" fill="#d1d5db"/>
   </g>
+
+  <!-- Dulce Reina Peeking Over Desk Corner -->
+  <g transform="translate(822, 198)">
+    <!-- Tiny floating heart -->
+    <path d="M 0,4 C 0,1.5 2,0 4,1.2 C 4.8,1.7 5.2,2.5 5.2,2.5 C 5.2,2.5 5.6,1.7 6.4,1.2 C 8.4,0 10.4,1.5 10.4,4 C 10.4,6.8 5.2,10 5.2,10 C 5.2,10 0,6.8 0,4 Z" fill="#fb7185" transform="translate(-26, -34)">
+      <animateTransform attributeName="transform" type="translate" values="-26,-32; -26,-39; -26,-32" dur="2.8s" repeatCount="indefinite"/>
+    </path>
+    <!-- Fluffy ears -->
+    <ellipse cx="-14" cy="-6" rx="7" ry="11" fill="#a16207" transform="rotate(-24 -14 -6)"/>
+    <ellipse cx="14" cy="-6" rx="7" ry="11" fill="#a16207" transform="rotate(24 14 -6)"/>
+    <!-- Head -->
+    <circle cx="0" cy="4" r="17" fill="#d9a05b"/>
+    <!-- Snout -->
+    <ellipse cx="0" cy="9" rx="9" ry="7" fill="#f3d5a5"/>
+    <!-- Little golden crown -->
+    <path d="M -8 -11 L -10 -20 L -4 -15 L 0 -22 L 4 -15 L 10 -20 L 8 -11 Z" fill="#f5b700"/>
+    <!-- Eyes -->
+    <circle cx="-6" cy="1" r="2.3" fill="#1c1917"/>
+    <circle cx="6" cy="1" r="2.3" fill="#1c1917"/>
+    <circle cx="-5.3" cy="0.2" r="0.8" fill="#ffffff"/>
+    <circle cx="6.7" cy="0.2" r="0.8" fill="#ffffff"/>
+    <!-- Nose & Tongue -->
+    <ellipse cx="0" cy="7" rx="3.2" ry="2.2" fill="#1c1917"/>
+    <ellipse cx="0" cy="14" rx="2.8" ry="3.2" fill="#fb7185"/>
+    <!-- Paws holding desk edge -->
+    <ellipse cx="-12" cy="28" rx="6" ry="4" fill="#d9a05b" stroke="#92400e" stroke-width="0.8"/>
+    <ellipse cx="12" cy="28" rx="6" ry="4" fill="#d9a05b" stroke="#92400e" stroke-width="0.8"/>
+  </g>
+
+  <text x="862" y="278" text-anchor="end" class="stamp">WORKBENCH // NQN-2026</text>
 </svg>
