@@ -16,7 +16,7 @@
   <rect x="20" y="18" width="340" height="32" rx="4" fill="#191f2b" stroke="#2c3546"/>
   <rect x="30" y="27" width="5" height="14" rx="1" fill="#f5b700"/>
   <text x="43" y="38" class="hdr">CODE_MATRIX // 10×10</text>
-  <text x="348" y="38" text-anchor="end" class="hdr-sub">250 REPOS</text>
+  <text x="348" y="38" text-anchor="end" class="hdr-sub">BYTES REALES</text>
 
   <!-- 10x10 LED Waffle Display -->
   <rect x="20" y="64" width="151" height="151" rx="8" fill="#0b0e14" stroke="#2a3342"/>
@@ -56,14 +56,14 @@
     <rect x="28" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
     <rect x="42" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
     <rect x="56" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
-    <rect x="70" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
-    <rect x="84" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
-    <rect x="98" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
-    <rect x="112" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
-    <rect x="126" y="42" width="11" height="11" rx="2.2" fill="#f5b700"/>
-    <rect x="0" y="56" width="11" height="11" rx="2.2" fill="#f5b700"/>
-    <rect x="14" y="56" width="11" height="11" rx="2.2" fill="#f5b700"/>
-    <rect x="28" y="56" width="11" height="11" rx="2.2" fill="#f5b700"/>
+    <rect x="70" y="42" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="84" y="42" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="98" y="42" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="112" y="42" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="126" y="42" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="0" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="14" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
+    <rect x="28" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
     <rect x="42" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
     <rect x="56" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
     <rect x="70" y="56" width="11" height="11" rx="2.2" fill="#ff6b35"/>
@@ -79,44 +79,44 @@
     <rect x="70" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
     <rect x="84" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
     <rect x="98" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="112" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="126" y="70" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="0" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="14" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="28" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="42" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="56" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="70" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="84" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="98" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="112" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="126" y="84" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="0" y="98" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="14" y="98" width="11" height="11" rx="2.2" fill="#ff6b35"/>
-    <rect x="28" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="42" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="56" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="70" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="84" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="98" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="112" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="126" y="98" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="0" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="14" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="28" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="42" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="56" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="70" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="84" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="98" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
-    <rect x="112" y="112" width="11" height="11" rx="2.2" fill="#64b5f6"/>
-    <rect x="126" y="112" width="11" height="11" rx="2.2" fill="#64b5f6"/>
-    <rect x="0" y="126" width="11" height="11" rx="2.2" fill="#64b5f6"/>
-    <rect x="14" y="126" width="11" height="11" rx="2.2" fill="#64b5f6"/>
-    <rect x="28" y="126" width="11" height="11" rx="2.2" fill="#64b5f6"/>
-    <rect x="42" y="126" width="11" height="11" rx="2.2" fill="#38bdf8"/>
-    <rect x="56" y="126" width="11" height="11" rx="2.2" fill="#38bdf8"/>
-    <rect x="70" y="126" width="11" height="11" rx="2.2" fill="#38bdf8"/>
+    <rect x="112" y="70" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="126" y="70" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="0" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="14" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="28" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="42" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="56" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="70" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="84" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="98" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="112" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="126" y="84" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="0" y="98" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="14" y="98" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="28" y="98" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="42" y="98" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="56" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="70" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="84" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="98" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="112" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="126" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="0" y="112" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="14" y="112" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="28" y="112" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="42" y="112" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="56" y="112" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="70" y="112" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="84" y="112" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="98" y="112" width="11" height="11" rx="2.2" fill="#fb7185"/>
+    <rect x="112" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="126" y="112" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="0" y="126" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="14" y="126" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="28" y="126" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="42" y="126" width="11" height="11" rx="2.2" fill="#4ade80"/>
+    <rect x="56" y="126" width="11" height="11" rx="2.2" fill="#64748b"/>
+    <rect x="70" y="126" width="11" height="11" rx="2.2" fill="#64748b"/>
     <rect x="84" y="126" width="11" height="11" rx="2.2" fill="#64748b"/>
     <rect x="98" y="126" width="11" height="11" rx="2.2" fill="#64748b"/>
     <rect x="112" y="126" width="11" height="11" rx="2.2" fill="#64748b"/>
@@ -127,32 +127,32 @@
   <g transform="translate(184, 70)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#f5b700"/>
     <text x="16" y="11" class="leg-name">JavaScript</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#f5b700">42.8%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#f5b700">34.8%</text>
   </g>
   <g transform="translate(184, 94)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#ff6b35"/>
     <text x="16" y="11" class="leg-name">HTML</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#ff6b35">29.3%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#ff6b35">23.1%</text>
   </g>
   <g transform="translate(184, 118)">
-    <rect x="0" y="2" width="10" height="10" rx="2" fill="#4ade80"/>
-    <text x="16" y="11" class="leg-name">CSS</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#4ade80">16.2%</text>
-  </g>
-  <g transform="translate(184, 142)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#64b5f6"/>
     <text x="16" y="11" class="leg-name">Python</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64b5f6">4.8%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64b5f6">15.5%</text>
+  </g>
+  <g transform="translate(184, 142)">
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#fb7185"/>
+    <text x="16" y="11" class="leg-name">Rust</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#fb7185">14.2%</text>
   </g>
   <g transform="translate(184, 166)">
-    <rect x="0" y="2" width="10" height="10" rx="2" fill="#38bdf8"/>
-    <text x="16" y="11" class="leg-name">TypeScript</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#38bdf8">2.6%</text>
+    <rect x="0" y="2" width="10" height="10" rx="2" fill="#4ade80"/>
+    <text x="16" y="11" class="leg-name">CSS</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#4ade80">6.3%</text>
   </g>
   <g transform="translate(184, 190)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#64748b"/>
     <text x="16" y="11" class="leg-name">Otros</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64748b">4.4%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64748b">6.1%</text>
   </g>
   <text x="270" y="220" text-anchor="middle" class="foot">1 LED = 1% DEL CÓDIGO</text>
 </svg>

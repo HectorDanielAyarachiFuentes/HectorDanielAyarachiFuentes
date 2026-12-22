@@ -30,7 +30,7 @@
     <!-- Total All-Time -->
     <rect width="368" height="66" rx="7" fill="#0b0e14" stroke="#2a3342"/>
     <text x="16" y="21" class="odo-lbl">CONTRIBUCIONES (2023–2026)</text>
-    <text x="16" y="51" class="odo-val" fill="#64b5f6">5,373</text>
+    <text x="16" y="51" class="odo-val" fill="#64b5f6">5,375</text>
     <text x="352" y="48" text-anchor="end" class="odo-sub">acumulado histórico</text>
 
     <!-- Current & Longest Streak split -->
@@ -38,7 +38,7 @@
       <rect width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
       <circle cx="15" cy="17" r="3" fill="#ff6b35"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
       <text x="25" y="20" class="odo-lbl">RACHA ACTUAL</text>
-      <text x="15" y="50" class="odo-val" fill="#ff6b35">1 <tspan font-size="13" fill="#9ca3af">día</tspan></text>
+      <text x="15" y="50" class="odo-val" fill="#ff6b35">2 <tspan font-size="13" fill="#9ca3af">días</tspan></text>
 
       <rect x="189" width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
       <text x="204" y="20" class="odo-lbl">RÉCORD MÁXIMO</text>
@@ -72,7 +72,7 @@
     <text x="698" y="156" text-anchor="middle" class="el-yr">2025</text>
     <line x1="820" y1="58" x2="820" y2="140" stroke="#ff6b35" stroke-opacity="0.28" stroke-dasharray="2 3"/>
     <circle cx="820" cy="58" r="4.5" fill="#0b0e14" stroke="#ff6b35" stroke-width="2.2"/>
-    <text x="820" y="48" text-anchor="middle" class="el-val" fill="#ff6b35">1,960</text>
+    <text x="820" y="48" text-anchor="middle" class="el-val" fill="#ff6b35">1,962</text>
     <text x="820" y="156" text-anchor="middle" class="el-yr">2026</text>
   </g>
 </svg>
