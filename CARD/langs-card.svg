@@ -94,7 +94,7 @@
     <rect x="0" y="98" width="11" height="11" rx="2.2" fill="#64b5f6"/>
     <rect x="14" y="98" width="11" height="11" rx="2.2" fill="#64b5f6"/>
     <rect x="28" y="98" width="11" height="11" rx="2.2" fill="#64b5f6"/>
-    <rect x="42" y="98" width="11" height="11" rx="2.2" fill="#64b5f6"/>
+    <rect x="42" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
     <rect x="56" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
     <rect x="70" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
     <rect x="84" y="98" width="11" height="11" rx="2.2" fill="#fb7185"/>
@@ -127,22 +127,22 @@
   <g transform="translate(184, 70)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#f5b700"/>
     <text x="16" y="11" class="leg-name">JavaScript</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#f5b700">34.8%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#f5b700">34.7%</text>
   </g>
   <g transform="translate(184, 94)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#ff6b35"/>
     <text x="16" y="11" class="leg-name">HTML</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#ff6b35">23.1%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#ff6b35">23.0%</text>
   </g>
   <g transform="translate(184, 118)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#64b5f6"/>
     <text x="16" y="11" class="leg-name">Python</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64b5f6">15.5%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64b5f6">14.9%</text>
   </g>
   <g transform="translate(184, 142)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#fb7185"/>
     <text x="16" y="11" class="leg-name">Rust</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#fb7185">14.2%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#fb7185">14.8%</text>
   </g>
   <g transform="translate(184, 166)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#4ade80"/>
@@ -152,7 +152,7 @@
   <g transform="translate(184, 190)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#64748b"/>
     <text x="16" y="11" class="leg-name">Otros</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64748b">6.1%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64748b">6.2%</text>
   </g>
   <text x="270" y="220" text-anchor="middle" class="foot">1 LED = 1% DEL CÓDIGO</text>
 </svg>
