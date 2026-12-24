@@ -127,7 +127,7 @@
   <g transform="translate(184, 70)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#f5b700"/>
     <text x="16" y="11" class="leg-name">JavaScript</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#f5b700">34.7%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#f5b700">34.9%</text>
   </g>
   <g transform="translate(184, 94)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#ff6b35"/>

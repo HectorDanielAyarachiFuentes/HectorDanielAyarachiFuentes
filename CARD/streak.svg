@@ -9,7 +9,7 @@
       <stop offset="65%" stop-color="#4ade80"/>
       <stop offset="100%" stop-color="#ff6b35"/>
     </linearGradient>
-    <path id="elevPath" d="M 454 97 C 502 97, 528 110, 576 110 C 624 110, 650 63, 698 63 C 746 63, 772 58, 820 58"/>
+    <path id="elevPath" d="M 454 97 C 502 97, 528 110, 576 110 C 624 110, 650 64, 698 64 C 746 64, 772 58, 820 58"/>
   </defs>
   <style>
     .odo-lbl { font-family: 'Fira Code', ui-monospace, monospace; font-size: 9px; font-weight: 700; fill: #9ca3af; letter-spacing: 1px; }
@@ -30,7 +30,7 @@
     <!-- Total All-Time -->
     <rect width="368" height="66" rx="7" fill="#0b0e14" stroke="#2a3342"/>
     <text x="16" y="21" class="odo-lbl">CONTRIBUCIONES (2023–2026)</text>
-    <text x="16" y="51" class="odo-val" fill="#64b5f6">5,393</text>
+    <text x="16" y="51" class="odo-val" fill="#64b5f6">5,408</text>
     <text x="352" y="48" text-anchor="end" class="odo-sub">acumulado histórico</text>
 
     <!-- Current & Longest Streak split -->
@@ -38,7 +38,7 @@
       <rect width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
       <circle cx="15" cy="17" r="3" fill="#ff6b35"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
       <text x="25" y="20" class="odo-lbl">RACHA ACTUAL</text>
-      <text x="15" y="50" class="odo-val" fill="#ff6b35">2 <tspan font-size="13" fill="#9ca3af">días</tspan></text>
+      <text x="15" y="50" class="odo-val" fill="#ff6b35">3 <tspan font-size="13" fill="#9ca3af">días</tspan></text>
 
       <rect x="189" width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
       <text x="204" y="20" class="odo-lbl">RÉCORD MÁXIMO</text>
@@ -51,7 +51,7 @@
   <text x="422" y="36" class="sec-hdr">ELEVATION_PROFILE // ACTIVIDAD POR AÑO</text>
   <line x1="422" y1="140" x2="862" y2="140" stroke="#242c3a" stroke-width="1"/>
 
-  <path d="M 454 97 C 502 97, 528 110, 576 110 C 624 110, 650 63, 698 63 C 746 63, 772 58, 820 58 L 820 140 L 454 140 Z" fill="url(#elevFill)"/>
+  <path d="M 454 97 C 502 97, 528 110, 576 110 C 624 110, 650 64, 698 64 C 746 64, 772 58, 820 58 L 820 140 L 454 140 Z" fill="url(#elevFill)"/>
   <use href="#elevPath" fill="none" stroke="url(#elevLine)" stroke-width="2.6" stroke-linecap="round"/>
   <circle r="3.2" fill="#f4efe6">
     <animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#elevPath"/></animateMotion>
@@ -66,13 +66,13 @@
     <circle cx="576" cy="110" r="4.5" fill="#0b0e14" stroke="#64b5f6" stroke-width="2.2"/>
     <text x="576" y="100" text-anchor="middle" class="el-val" fill="#64b5f6">604</text>
     <text x="576" y="156" text-anchor="middle" class="el-yr">2024</text>
-    <line x1="698" y1="63" x2="698" y2="140" stroke="#64b5f6" stroke-opacity="0.28" stroke-dasharray="2 3"/>
-    <circle cx="698" cy="63" r="4.5" fill="#0b0e14" stroke="#64b5f6" stroke-width="2.2"/>
-    <text x="698" y="53" text-anchor="middle" class="el-val" fill="#64b5f6">1,849</text>
+    <line x1="698" y1="64" x2="698" y2="140" stroke="#64b5f6" stroke-opacity="0.28" stroke-dasharray="2 3"/>
+    <circle cx="698" cy="64" r="4.5" fill="#0b0e14" stroke="#64b5f6" stroke-width="2.2"/>
+    <text x="698" y="54" text-anchor="middle" class="el-val" fill="#64b5f6">1,849</text>
     <text x="698" y="156" text-anchor="middle" class="el-yr">2025</text>
     <line x1="820" y1="58" x2="820" y2="140" stroke="#ff6b35" stroke-opacity="0.28" stroke-dasharray="2 3"/>
     <circle cx="820" cy="58" r="4.5" fill="#0b0e14" stroke="#ff6b35" stroke-width="2.2"/>
-    <text x="820" y="48" text-anchor="middle" class="el-val" fill="#ff6b35">1,980</text>
+    <text x="820" y="48" text-anchor="middle" class="el-val" fill="#ff6b35">1,995</text>
     <text x="820" y="156" text-anchor="middle" class="el-yr">2026</text>
   </g>
 </svg>
