@@ -38,7 +38,7 @@
       <rect width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
       <circle cx="15" cy="17" r="3" fill="#ff6b35"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
       <text x="25" y="20" class="odo-lbl">RACHA ACTUAL</text>
-      <text x="15" y="50" class="odo-val" fill="#ff6b35">3 <tspan font-size="13" fill="#9ca3af">días</tspan></text>
+      <text x="15" y="50" class="odo-val" fill="#ff6b35">0 <tspan font-size="13" fill="#9ca3af">días</tspan></text>
 
       <rect x="189" width="179" height="68" rx="7" fill="#0b0e14" stroke="#2a3342"/>
       <text x="204" y="20" class="odo-lbl">RÉCORD MÁXIMO</text>

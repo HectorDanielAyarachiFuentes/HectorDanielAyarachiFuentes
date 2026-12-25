@@ -59,7 +59,7 @@
     <rect width="134" height="72" rx="6" fill="#0b0e14" stroke="#2a3342" stroke-width="1"/>
     <rect x="0" y="0" width="4" height="72" rx="2" fill="#f5b700"/>
     <text x="14" y="18" class="tile-lbl">SEGUIDORES</text>
-    <text x="14" y="45" class="tile-val" fill="#f5b700">2,226</text>
+    <text x="14" y="45" class="tile-val" fill="#f5b700">2,228</text>
     <text x="14" y="61" class="tile-sub">comunidad</text>
   </g>
 
