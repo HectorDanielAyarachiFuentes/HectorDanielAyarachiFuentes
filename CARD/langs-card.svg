@@ -132,12 +132,12 @@
   <g transform="translate(184, 94)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#ff6b35"/>
     <text x="16" y="11" class="leg-name">HTML</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#ff6b35">23.0%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#ff6b35">22.9%</text>
   </g>
   <g transform="translate(184, 118)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#64b5f6"/>
     <text x="16" y="11" class="leg-name">Python</text>
-    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64b5f6">14.9%</text>
+    <text x="172" y="11" text-anchor="end" class="leg-pct" fill="#64b5f6">14.8%</text>
   </g>
   <g transform="translate(184, 142)">
     <rect x="0" y="2" width="10" height="10" rx="2" fill="#fb7185"/>
