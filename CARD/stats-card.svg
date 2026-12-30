@@ -45,15 +45,15 @@
     <rect width="134" height="72" rx="6" fill="#0b0e14" stroke="#2a3342" stroke-width="1"/>
     <rect x="0" y="0" width="4" height="72" rx="2" fill="#4ade80"/>
     <text x="14" y="18" class="tile-lbl">COMMITS 2026</text>
-    <text x="14" y="45" class="tile-val" fill="#4ade80">2,008</text>
+    <text x="14" y="45" class="tile-val" fill="#4ade80">2,017</text>
     <text x="14" y="61" class="tile-sub">contribuciones</text>
   </g>
   <g transform="translate(22, 146)">
     <rect width="134" height="72" rx="6" fill="#0b0e14" stroke="#2a3342" stroke-width="1"/>
     <rect x="0" y="0" width="4" height="72" rx="2" fill="#64b5f6"/>
     <text x="14" y="18" class="tile-lbl">REPOSITORIOS</text>
-    <text x="14" y="45" class="tile-val" fill="#64b5f6">250</text>
-    <text x="14" y="61" class="tile-sub">311 públicos</text>
+    <text x="14" y="45" class="tile-val" fill="#64b5f6">251</text>
+    <text x="14" y="61" class="tile-sub">312 públicos</text>
   </g>
   <g transform="translate(166, 146)">
     <rect width="134" height="72" rx="6" fill="#0b0e14" stroke="#2a3342" stroke-width="1"/>
